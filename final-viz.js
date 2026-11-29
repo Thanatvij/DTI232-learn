@@ -71,7 +71,7 @@
     return '<div class="scroll"><svg viewBox="0 0 ' + w + ' ' + h + '" width="' + Math.min(w, 560) + '" role="img" aria-label="ต้นไม้ฮัฟแมน" style="max-width:100%;height:auto">' + ln + nd + '</svg></div>';
   }
   function huffHtml(syms) {
-    const r = E.huffman(syms); let h = '<table class="tbl2"><tr><th>ครั้ง</th><th>กลุ่มที่เลือก (ซ้าย=มากกว่า)</th><th>ผลรวม</th><th>เหลือหลังรวม</th></tr>';
+    const r = E.huffman(syms); let h = '<table class="tbl2"><tr><th>ครั้ง</th><th>กลุ่มที่เลือก (ซ้าย → ขวา)</th><th>ผลรวม</th><th>เหลือหลังรวม</th></tr>';
     r.steps.forEach((s, i) => { h += '<tr><td>' + (i + 1) + '</td><td>' + s.left.s + '(' + s.left.f + ') + ' + s.right.s + '(' + s.right.f + ')</td><td>' + s.m.f + '</td><td>' + (s.rest.concat([s.m.s + ':' + s.m.f]).join(', ')) + '</td></tr>'; });
     h += '</table>' + treeSvg(r.root) + '<table class="tbl2"><tr><th>สัญลักษณ์</th><th>ความถี่</th><th>รหัส</th><th>ความถี่ × ยาว</th></tr>';
     syms.forEach(x => { h += '<tr><td>' + x.s + '</td><td>' + x.f + '</td><td><code>' + r.codes[x.s] + '</code></td><td>' + x.f + '×' + r.codes[x.s].length + ' = ' + x.f * r.codes[x.s].length + '</td></tr>'; });

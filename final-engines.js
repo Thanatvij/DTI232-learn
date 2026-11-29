@@ -182,15 +182,16 @@
     }
   };
 
-  /* ---------- Huffman (bigger group on the left = 0; tie -> earlier symbol left) ---------- */
+  /* ---------- Huffman (class rule: a single letter goes LEFT = 0, a merged group goes RIGHT = 1;
+     two letters or two groups: the one picked first (smaller freq, tie -> earlier) goes left) ---------- */
   E.huffman = function (syms) {
     let nodes = syms.map((x, i) => ({ s: x.s, f: x.f, ord: i, leaf: true }));
     let ord = syms.length; const steps = [];
     while (nodes.length > 1) {
       nodes.sort((a, b) => a.f - b.f || a.ord - b.ord);
       const a = nodes.shift(), b = nodes.shift();
-      // left = the one with larger frequency; tie -> the earlier created
-      let L = a, R = b; if (b.f > a.f) { L = b; R = a; } else if (b.f === a.f && b.ord < a.ord) { L = b; R = a; }
+      // a = picked first. letter left / group right; same kind -> a (picked first) left
+      let L = a, R = b; if (!a.leaf && b.leaf) { L = b; R = a; }
       const m = { s: (L.s + R.s), f: a.f + b.f, l: L, r: R, ord: ord++, name: 'N' + (ord - syms.length) };
       steps.push({ a, b, m, left: L, right: R, rest: nodes.map(x => x.s + ':' + x.f) });
       nodes.push(m);
