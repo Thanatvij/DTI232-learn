@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>DTI232 ปลายภาค</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2);font-weight:400;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-600-normal.woff2);font-weight:600;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2);font-weight:700;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:PlexMono;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:PlexMono;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+/* Layout: blueprint graph-paper page, one sticky tab bar, content in a 1100px column; teaching widgets use a yellow = now / blue = read / green = done colour code shared with dp.html. */
+:root{--paper:#fff;--grid:#E8EFF8;--ink:#1B2A4A;--graphite:#5A6270;--line:#C9D3E0;--soft:#F3F7FC;--focus:#2F6FEB;--warn:#C2410C;--ok:#1F7A4D;
+--fill:#DDF3E7;--cur:#FFD84D;--read:#DCE8FF;--take:#FFE3CC;--curink:#1B2A4A;
+--sans:Plex,"IBM Plex Sans Thai","Noto Sans Thai","Sukhumvit Set",Tahoma,sans-serif;--mono:PlexMono,"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1726;--grid:#17223A;--ink:#E4EAF5;--graphite:#9AA6B8;--line:#2C3A55;--soft:#16213A;--focus:#6FA0FF;--warn:#FB923C;--ok:#4FBF8A;--fill:#173B2D;--cur:#E5B800;--read:#1E3358;--take:#4A2E1A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F1726;--grid:#17223A;--ink:#E4EAF5;--graphite:#9AA6B8;--line:#2C3A55;--soft:#16213A;--focus:#6FA0FF;--warn:#FB923C;--ok:#4FBF8A;--fill:#173B2D;--cur:#E5B800;--read:#1E3358;--take:#4A2E1A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.65;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1.5px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px))}
+.top .in{max-width:1100px;margin:0 auto;padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:1.05rem;margin:0;white-space:nowrap}
+.sw{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font-size:.86rem;font-weight:600}
+.sw a,.sw span{padding:3px 12px;color:var(--ink);text-decoration:none}.sw span{background:var(--ink);color:var(--paper)}
+.sw a:hover{background:var(--soft)}
+.cd{margin-left:auto;font-size:.86rem;font-weight:700;color:var(--warn);font-variant-numeric:tabular-nums}
+nav.tabs-nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;max-width:1100px;margin:0 auto;scrollbar-width:thin}
+nav.tabs-nav button{flex:none}
+button,.btn{font:inherit;font-size:.93rem;font-weight:600;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:5px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+button[aria-selected=true],.btn.main{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+a.btn{text-decoration:none;display:inline-block}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding-block:16px 70px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.45rem;line-height:1.3;margin:4px 0 6px;text-wrap:balance}
+h3{font-size:1.1rem;margin:18px 0 6px}
+h4{font-size:1rem;margin:10px 0 4px}
+.lead{color:var(--graphite);max-width:75ch;margin:0 0 12px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+.cards .card{margin:0}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.row,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.bar .sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.note{font-size:.88rem;color:var(--graphite)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--warn);font-weight:700}
+.err{color:var(--warn);font-weight:700}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:0 4px;border-radius:4px}
+pre.code{font-family:var(--mono);font-size:.84rem;background:var(--soft);border-radius:8px;padding:10px;margin:8px 0;overflow-x:auto;line-height:1.5;white-space:pre}
+.box{border:1.5px solid var(--ink);background:var(--soft);padding:8px 12px;border-radius:8px;margin:8px 0}
+.write{border:1.5px dashed var(--warn);background:var(--take);padding:6px 12px;border-radius:8px;margin:10px 0;font-size:.92rem}
+.write::before{content:"✎ ";font-weight:700}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:.92rem}
+.t{width:100%}.t th,.t td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+.t th{background:var(--soft);font-weight:600}.t th.rl{white-space:nowrap}
+.t td{text-align:center;min-width:34px}
+td.c-fill{background:var(--fill)}td.c-cur{background:var(--cur);color:var(--curink);font-weight:700;outline:3px solid var(--ink);outline-offset:-3px}
+td.c-read{background:var(--read);outline:2px dashed var(--focus);outline-offset:-3px}
+td.c-fut{color:var(--graphite);opacity:.5}td.c-path{background:var(--fill);outline:3px solid var(--ok);outline-offset:-3px;font-weight:700}
+.tbl2{border-collapse:collapse;font-size:.92rem;margin:6px 0}.tbl2 th,.tbl2 td{border:1px solid var(--line);padding:4px 10px;text-align:left;vertical-align:top}.tbl2 th{background:var(--soft)}
+.say{border-left:6px solid var(--focus);background:var(--soft);padding:10px 12px;margin:8px 0 12px}
+.say .tag{display:inline-block;font-size:.78rem;font-weight:700;background:var(--ink);color:var(--paper);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.say ul{margin:4px 0 0;padding-left:1.2em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:8px 0}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-family:var(--mono)}
+.chip{border:1.5px solid var(--ink);border-radius:999px;padding:1px 12px;background:var(--paper);display:inline-block}
+.chip.coin{background:var(--cur);color:var(--curink);font-weight:700}
+label.f{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;flex-wrap:wrap}
+input[type=text],input[type=number],input[type=search],select{font:inherit;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 8px;max-width:100%}
+input[type=number]{width:5.5em}
+@media (max-width:760px){label.f{width:100%}label.f input[type=text]{flex:1;min-width:0;width:100%}.bar select{max-width:100%}}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+details.q{border:1.5px solid var(--line);border-radius:10px;padding:2px 14px;margin:8px 0;background:var(--paper)}
+details.q summary{cursor:pointer;font-weight:600;padding:8px 0}details.q[open] summary{border-bottom:1px dashed var(--line);margin-bottom:8px}
+/* summary */
+.part{display:none}.part.on{display:block}
+.part header{border-bottom:2px solid var(--ink);margin-bottom:10px;padding-bottom:6px}
+.part header .meta{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.pill{font-size:.8rem;font-weight:700;border:1.5px solid var(--ink);border-radius:14px;padding:0 10px;max-width:100%;display:inline-block}
+.bk>span,.item .hd>*{min-width:0;overflow-wrap:anywhere}
+.pill.pts{background:var(--ink);color:var(--paper)}
+.refs{font-size:.86rem;color:var(--graphite);margin:4px 0 0;padding-left:1.1em}
+.sec{margin:0 0 6px}.sec h3{border-left:6px solid var(--focus);padding-left:10px;margin-top:20px}
+.sec p{max-width:80ch}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.toc button{font-size:.82rem;min-height:30px;padding:2px 10px;font-weight:600}
+.vizwrap{border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;margin:18px 0;background:var(--paper)}
+.vizwrap>h3{margin-top:0}
+.hide-full{display:none}body.full .hide-full{display:block}body.full .hide-quick{display:none}
+/* practice / quiz / book */
+.item{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--paper)}
+.item.done{border-color:var(--ok)}
+.item .hd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.item .hd b.id{font-family:var(--mono)}
+.opt{display:block;width:100%;text-align:left;border-radius:8px;margin:4px 0;font-weight:400;min-height:38px}
+.opt.right{background:var(--fill);border-color:var(--ok)}.opt.wrong{background:var(--take);border-color:var(--warn)}
+.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);z-index:5;background:var(--soft);border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;display:inline-block;font-weight:700}
+.bk{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+.bk.done{border-color:var(--ok);background:var(--fill)}
+.bk .w{font-weight:700}.bk .s{font-size:.86rem;color:var(--graphite)}
+.prog{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper);max-width:420px}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.plan label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.plan .tm{font-family:var(--mono);font-size:.86rem;color:var(--graphite)}
+.plan label.done span.tx{text-decoration:line-through;color:var(--graphite)}
+.kb{font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--soft)}
+/* lessons */
+.lpart{display:none}.lpart.on{display:block}
+.lpart>header{border-bottom:2px solid var(--ink);margin-bottom:10px;padding-bottom:8px}
+.lpart>header .meta{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.lsec{margin:30px 0;scroll-margin-top:120px}
+.lsec>h3{display:flex;gap:10px;align-items:baseline;border-left:6px solid var(--focus);padding-left:10px;font-size:1.22rem;margin:0 0 8px}
+.lsec>h3 .no{font-family:var(--mono);color:var(--graphite);font-size:.88rem;white-space:nowrap}
+.lsec>h3 .mn{margin-left:auto;font-size:.78rem;font-weight:600;color:var(--graphite);white-space:nowrap}
+.lsec p,.lsec li{max-width:80ch}
+.lsec h4{margin:14px 0 4px;font-size:1.02rem}
+.lsec .dn{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.92rem;color:var(--graphite)}
+ol.steps{padding-left:1.5em}ol.steps li{margin:4px 0}
+.ana,.mist,.keybox,.exam{padding:8px 12px;margin:12px 0;border-radius:0 8px 8px 0}
+.ana>b:first-child,.mist>b:first-child,.keybox>b:first-child,.exam>b:first-child{display:block;font-size:.8rem;margin-bottom:2px;letter-spacing:.02em}
+.ana{border-left:6px solid var(--focus);background:var(--read)}
+.mist{border-left:6px solid var(--warn);background:var(--take)}
+.mist ul{margin:2px 0 0;padding-left:1.2em}
+.keybox{border-left:6px solid var(--ok);background:var(--fill)}
+.exam{border:1.5px dashed var(--ink);border-left-width:6px;background:var(--soft)}
+details.try{border:1.5px solid var(--focus);border-radius:10px;padding:2px 14px;margin:10px 0;background:var(--paper)}
+details.try summary{cursor:pointer;font-weight:600;padding:8px 0}
+details.try[open] summary{border-bottom:1px dashed var(--line);margin-bottom:8px}
+details.try .ans{padding-bottom:6px}
+.ln-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ln-chip small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.np{display:none}
+body.noprint-env .canprint{display:none}body:not(.noprint-env) .cannot{display:none}
+@media print{
+  :root{--paper:#fff;--grid:#fff;--ink:#000;--graphite:#444;--line:#999;--soft:#f2f2f2;--focus:#000;--warn:#a33;--ok:#176;--fill:#e6f4ec;--cur:#ffe58a;--read:#dde9ff;--take:#fde8d4;--curink:#000;color-scheme:light}
+  @page{size:A4 portrait;margin:11mm}
+  body{background:#fff;font-size:10pt;line-height:1.45;padding:0}
+  body::before,.top,.toc,.bar,.vizwrap,.noprint,.tabs,.score,.btn,button,.canprint-only{display:none!important}
+  .panel{display:none!important}
+  body.pr-sum #p-summary,body.pr-prac #p-practice{display:block!important}
+  body.pr-sum #p-summary>*:not(#partsHost){display:none!important}
+  body.pr-all .part{display:block!important;break-before:page}
+  body.pr-all .part:first-child{break-before:auto}
+  body.pr-one .part{display:none!important}body.pr-one .part.pm{display:block!important}
+  .card,.item,.box,.write,table,pre,.say{break-inside:avoid}
+  .sec h3{break-after:avoid}
+  details.q:not([open])>*:not(summary){display:none}
+  details.try:not([open])>*:not(summary){display:none}
+  body.pr-learn #p-learn{display:block!important}
+  body.pr-learn #p-learn>*:not(#lnHost){display:none!important}
+  body.pr-learn .lpart{display:none!important}
+  body.pr-learn.pr-all .lpart{display:block!important;break-before:page}body.pr-learn.pr-all .lpart:first-child{break-before:auto}
+  body.pr-learn.pr-one .lpart.pm{display:block!important}
+  .ana,.mist,.keybox,.exam,details.try{break-inside:avoid}.lsec>h3{break-after:avoid}
+  body.pr-prac .prc-head{display:block}
+  main{padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <h1><a href="index.html" style="text-decoration:none">DTI232</a> · สอบปลายภาค</h1>
+  <span class="sw" role="group" aria-label="เลือกช่วงสอบ"><a href="midterm.html">มิดเทอม</a><span aria-current="page">ปลายภาค</span></span>
+  <a class="btn" href="index.html">← หน้าแรก</a>
+  <span class="cd" id="cd" aria-live="off"></span>
+</div>
+<nav class="tabs-nav" id="nav" role="tablist" aria-label="หัวข้อ"></nav></div>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section class="panel" id="p-overview">
+  <h2>สอบปลายภาค: อ่านคืนนี้ให้ครบ ได้ &gt; 80%</h2>
+  <p class="lead" id="ovWhen"></p>
+  <div class="cards" id="ovCards"></div>
+
+  <h3>6 ส่วนของข้อสอบ</h3>
+  <div class="scroll"><table class="t" id="ovParts"></table></div>
+  <p class="note" id="ovMath"></p>
+
+  <h3>อาจารย์ย้ำในห้องเรียน — กดไปอ่านได้เลย</h3>
+  <div class="chips" id="ovEmph" style="margin-bottom:6px"></div>
+  <p class="note">ส่วน DP ใหญ่สุด (32 จาก 150 คะแนน): ฝึกเติมตารางให้คล่อง แล้ว Dijkstra/A*/loop invariant (ส่วน 5) ตามมา</p>
+
+  <h3>ลำดับอ่านคืนนี้ (ติ๊กได้ ระบบจำให้)</h3>
+  <div class="card plan" id="ovPlan"></div>
+
+  <h3>วิธีใช้เว็บนี้</h3>
+  <div class="cards" id="ovHow"></div>
+</section>
+
+<!-- ================= LEARN (บทเรียนเต็ม) ================= -->
+<section class="panel" id="p-learn">
+  <h2>บทเรียนเต็ม: เริ่มจากศูนย์ จนทำข้อสอบได้</h2>
+  <p class="lead">เขียนจากหนังสือและสไลด์ของอาจารย์ แต่ใช้ภาษาที่ไม่ต้องรู้อะไรมาก่อน: อธิบายว่า "ทำไม" ก่อน "ทำอย่างไร" มีตัวอย่างเติมตารางทีละช่อง ข้อให้คิดเอง ข้อผิดที่เจอบ่อย และแม่แบบคำตอบเต็มคะแนน เรียงตามส่วนของข้อสอบ 1–6 อ่านจบทั้งหมดประมาณ 5–6 ชั่วโมง · ถ้าเวลาน้อย ให้อ่านตามลำดับความสำคัญในแท็บ "ภาพรวมสอบ" (ส่วน 4 → 5 → 2 → 3 → 1 → 6)</p>
+  <div class="bar noprint"><span class="tabs" id="lnChips" style="margin:0"></span></div>
+  <div class="card noprint dlcard" style="margin:8px 0"><h4>ดาวน์โหลดเป็น PDF (เนื้อหาล้วน ไม่มีเมนูและปุ่ม)</h4><div class="chips"><a class="btn main" href="pdf/DTI232_Final_Lesson_ALL.pdf" download data-pdf>บทเรียนทุกส่วน (100 หน้า)</a> <a class="btn" href="pdf/DTI232_Final_Lesson_Part1.pdf" download data-pdf>ส่วน 1</a> <a class="btn" href="pdf/DTI232_Final_Lesson_Part2.pdf" download data-pdf>ส่วน 2</a> <a class="btn" href="pdf/DTI232_Final_Lesson_Part3.pdf" download data-pdf>ส่วน 3</a> <a class="btn" href="pdf/DTI232_Final_Lesson_Part4.pdf" download data-pdf>ส่วน 4</a> <a class="btn" href="pdf/DTI232_Final_Lesson_Part5.pdf" download data-pdf>ส่วน 5</a> <a class="btn" href="pdf/DTI232_Final_Lesson_Part6.pdf" download data-pdf>ส่วน 6</a> <a class="btn" href="pdf/DTI232_Final_CheatSheet_A4portrait_4pages.pdf" download data-pdf>Cheat sheet 4 หน้า A4 แนวตั้ง</a></div><p class="note dlmsg" aria-live="polite">เฉลยของข้อ "ลองเอง" เปิดไว้ให้ในไฟล์แล้ว · ไฟล์เป็น A4 พิมพ์ได้เลย</p></div>
+  <div id="lnHost"></div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="panel" id="p-summary">
+  <h2>สรุปรายส่วน (เรียงตามข้อสอบของอาจารย์)</h2>
+  <p class="lead">อ่านตามลำดับ A→B→C… ในแต่ละส่วน เริ่มจากความหมายของปัญหาก่อนสูตร กล่องสีส้ม "จดลงหนังสือ" บอกว่าควรคัดอะไรลงหนังสือ (ดูรวมที่แท็บ "จดลงหนังสือ")</p>
+  <div class="bar noprint">
+    <span class="tabs" id="partChips" style="margin:0"></span>
+    <span class="sp"></span>
+    <span class="tabs" id="modeChips" style="margin:0"></span>
+  </div>
+  <div class="bar noprint canprint">
+    <button class="btn" id="prOne">พิมพ์ / บันทึก PDF เฉพาะส่วนนี้</button>
+    <button class="btn" id="prAll">พิมพ์ / บันทึก PDF ทุกส่วน</button>
+    <span class="note">ในกล่องพิมพ์ เลือก "บันทึกเป็น PDF" • ภาพเคลื่อนไหวจะไม่ถูกพิมพ์ ตารางตัวอย่างจะถูกพิมพ์</span>
+  </div>
+  <div class="card noprint dlcard" style="margin:8px 0"><h4>ดาวน์โหลดสรุปเป็น PDF</h4><div class="chips"><a class="btn main" href="pdf/DTI232_Final_Summary_ALL.pdf" download data-pdf>สรุปทุกส่วน</a> <a class="btn" href="pdf/DTI232_Final_Summary_Part1.pdf" download data-pdf>ส่วน 1</a> <a class="btn" href="pdf/DTI232_Final_Summary_Part2.pdf" download data-pdf>ส่วน 2</a> <a class="btn" href="pdf/DTI232_Final_Summary_Part3.pdf" download data-pdf>ส่วน 3</a> <a class="btn" href="pdf/DTI232_Final_Summary_Part4.pdf" download data-pdf>ส่วน 4</a> <a class="btn" href="pdf/DTI232_Final_Summary_Part5.pdf" download data-pdf>ส่วน 5</a> <a class="btn" href="pdf/DTI232_Final_Summary_Part6.pdf" download data-pdf>ส่วน 6</a></div><p class="note dlmsg" aria-live="polite">ไฟล์สรุปฉบับย่อ (บทเรียนเต็มอยู่ในแท็บ "บทเรียนเต็ม")</p></div>
+  <div id="partsHost"></div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section class="panel" id="p-lab">
+  <h2>ลองเล่น: กดทีละขั้น ดูว่าทำไมได้คำตอบนี้</h2>
+  <p class="lead">เปลี่ยนตัวเลขได้เอง ลองเลขที่อาจารย์ชอบออก แล้วทำซ้ำบนกระดาษโดยปิดจอ นั่นคือการซ้อมสอบที่ดีที่สุด</p>
+  <div class="tabs" id="labChips"></div>
+  <div id="labDesc" class="note" style="margin-bottom:8px"></div>
+  <div id="labHost"></div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="panel" id="p-practice">
+  <h2>ฝึกข้อสอบ (เก็งข้อสอบ) พร้อมเฉลย</h2>
+  <p class="lead">โจทย์เขียนตามรูปแบบข้อสอบของอาจารย์: เริ่มจากสถานการณ์ ตอบความหมายก่อนสัญลักษณ์ ทำบนกระดาษก่อน แล้วค่อยเปิดเฉลย</p>
+  <div class="bar noprint"><span class="tabs" id="prChips" style="margin:0"></span><span class="sp"></span>
+    <button class="btn" id="prAns">เปิดเฉลยทั้งหมด</button>
+    <span id="prTimerBox" class="note"></span></div>
+  <div class="bar noprint canprint"><button class="btn" id="prPrintQ">พิมพ์โจทย์ (ไม่มีเฉลย)</button><button class="btn" id="prPrintA">พิมพ์โจทย์พร้อมเฉลย</button></div>
+  <div class="card noprint dlcard" style="margin:8px 0"><h4>ดาวน์โหลดโจทย์เป็น PDF</h4><div class="chips"><a class="btn main" href="pdf/DTI232_Final_Practice_Questions.pdf" download data-pdf>โจทย์ (ไม่มีเฉลย)</a> <a class="btn" href="pdf/DTI232_Final_Practice_WithAnswers.pdf" download data-pdf>โจทย์พร้อมเฉลย</a></div><p class="note dlmsg" aria-live="polite"></p></div>
+  <div id="prHost"></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="panel" id="p-quiz">
+  <h2>ควิซความเข้าใจ</h2>
+  <p class="lead">คำถามสั้น เลือกตอบแล้วดูเหตุผลทันที ข้อที่ผิดให้กลับไปอ่านส่วนนั้นอีกรอบ</p>
+  <div class="bar"><span class="tabs" id="qzChips" style="margin:0"></span><span class="sp"></span><button class="btn" id="qzShuf">สลับลำดับ</button><button class="btn" id="qzReset">เริ่มใหม่</button></div>
+  <div class="score" id="qzScore">ยังไม่ได้ตอบ</div>
+  <div id="qzHost"></div>
+</section>
+
+<!-- ================= BOOK ================= -->
+<section class="panel" id="p-book">
+  <h2>จดลงหนังสือ: อะไร จดตรงไหน ดูจากไหน</h2>
+  <p class="lead">หนังสือที่ใช้เข้าห้องสอบอ่านยาก ให้คัดเฉพาะของที่ใช้ตอบจริงลงข้างหน้าที่ระบุ ติ๊กเมื่อจดแล้ว</p>
+  <div class="card" id="bkRules"></div>
+  <div class="bar"><div class="prog"><i id="bkBar"></i></div><b id="bkCount"></b><span class="sp"></span><span class="tabs" id="bkChips" style="margin:0"></span></div>
+  <div id="bkHost"></div>
+</section>
+
+<!-- ================= VOCAB ================= -->
+<section class="panel" id="p-vocab">
+  <h2>คำศัพท์และนิยามที่ใช้ตอบ</h2>
+  <p class="lead">ถ้าข้อสอบถามความหมาย ให้ตอบเป็นประโยคภาษาไทยก่อน แล้วค่อยใส่ชื่ออังกฤษ</p>
+  <div class="bar"><input type="search" id="vcQ" placeholder="ค้นหาคำศัพท์…" aria-label="ค้นหาคำศัพท์" size="28"><span class="note" id="vcN"></span></div>
+  <div class="scroll"><table class="tbl2" id="vcT" style="width:100%"></table></div>
+</section>
+
+<!-- ================= CHEAT ================= -->
+<section class="panel" id="p-cheat">
+  <h2>Cheat sheet เข้าห้องสอบ (4 หน้า A4 แนวตั้ง)</h2>
+  <div class="cards">
+    <div class="card"><h3>เปิดและพิมพ์</h3>
+      <p>กระดาษแก้ไขได้ในหน้า (คลิกข้อความแล้วพิมพ์) แถบสีแดงบอกว่าหน้าไหนล้น พิมพ์เป็น PDF แบบ A4 แนวตั้ง ระยะขอบ "ไม่มี"</p>
+      <p><a class="btn main" href="final-a4.html" target="_blank" rel="noopener">เปิด cheat sheet ปลายภาค ↗</a></p>
+      <p class="note">4 หน้าพิมพ์ 2-up ลงกระดาษ A4 สองแผ่น (หรือหนึ่งแผ่นสองด้าน) กฎอาจารย์: โน้ต A4 ไม่เกิน 2 หน้า ต้องแนบหนังสือ ตรวจกับกรรมการคุมสอบก่อนว่านับ "หน้า" อย่างไร</p></div>
+    <div class="card"><h3>ในนั้นมีอะไร</h3>
+      <ul id="chList"></ul></div>
+    <div class="card"><h3>เรื่องรูปภาพ</h3>
+      <p>ไดอะแกรมทั้งหมดวาดเองเป็น SVG ในหน้า ไม่ต้องดาวน์โหลดรูป และไม่ได้ใช้ภาพสไลด์ของอาจารย์โดยตรง จึงเอาขึ้นเว็บสาธารณะได้</p>
+      <p class="note">ถ้าอยากเพิ่มภาพวาดมือ ให้สแกนลายมือแล้วส่งมา จะรวมเข้าไปให้</p></div>
+  </div>
+</section>
+</main>
+
+<script src="final-engines.js"></script>
+<script src="final-data-1.js"></script>
+<script src="final-data-2.js"></script>
+<script src="final-data-3.js"></script>
+<script src="final-viz.js"></script>
+<script src="final-learn-core.js"></script>
+<script src="final-learn-4.js"></script>
+<script src="final-learn-5.js"></script>
+<script src="final-learn-2.js"></script>
+<script src="final-learn-1.js"></script>
+<script src="final-learn-3.js"></script>
+<script src="final-learn-6.js"></script>
+<script>
+(function(){
+'use strict';
+const F=window.FINAL, $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const store={get(k,d){try{const v=localStorage.getItem('dti232f:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dti232f:'+k,JSON.stringify(v))}catch(e){}}};
+const canPrint=/(^|\.)github\.io$|^localhost$|^127\.|^\[::1\]$|^$/.test(location.hostname);
+if(!canPrint)document.body.classList.add('noprint-env');
+const P=F.parts, PN=i=>'ส่วน '+(i+1);
+
+/* ---------- tabs ---------- */
+const TABS=[['overview','ภาพรวมสอบ'],['learn','บทเรียนเต็ม'],['summary','สรุปรายส่วน'],['lab','ลองเล่น'],['practice','ฝึกข้อสอบ'],['quiz','ควิซ'],['book','จดลงหนังสือ'],['vocab','คำศัพท์'],['cheat','Cheat sheet']];
+const nav=$('#nav'); nav.innerHTML=TABS.map(t=>'<button role="tab" data-t="'+t[0]+'" aria-selected="false">'+t[1]+'</button>').join('');
+const inited={};
+function show(id){ if(!TABS.some(t=>t[0]===id))id='overview';
+  $$('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  if(!inited[id]){inited[id]=1;(INIT[id]||(()=>{}))();}
+  if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}}
+  window.scrollTo(0,0); }
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- countdown ---------- */
+function tick(){const t=new Date(F.exam.start).getTime(),n=Date.now(),d=t-n,el=$('#cd');
+  if(d>0){const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4);el.textContent='สอบอีก '+(h>=24?Math.floor(h/24)+' วัน '+(h%24)+' ชม.':h+' ชม. '+m+' นาที')}
+  else if(d>-3*36e5)el.textContent='กำลังสอบ';else el.textContent='สอบเสร็จแล้ว'}
+tick();setInterval(tick,30000);
+
+/* ---------- OVERVIEW ---------- */
+const PLAN=[
+ ['ตอนนี้ (10 นาที)','อ่านแท็บ "ภาพรวมสอบ" ให้จบ (กฎห้องสอบ + ลำดับคะแนน) · ข่าวจากอาจารย์: <b>อินพุตเป็นกราฟได้ ไม่ต้องนิยามเมทริกซ์</b> · <b>การลดรูปไม่ออก</b> · <b>ให้ดูการอบอ่อน</b>'],
+ ['+ 70 นาที','แท็บ "บทเรียนเต็ม" ส่วน 4 กำหนดการพลวัต (32 คะแนน ใหญ่สุด): อ่าน 4.2 → 4.3 → 4.4 → 4.5 → 4.7 แล้วเติมตารางเอง 3 รอบ (กดปุ่ม "ลองเอง") แล้วอ่านแม่แบบคำตอบ 4.13'],
+ ['+ 90 นาที','ส่วน 5: 5.2 BFS/DFS-MATRIX (ที่อาจารย์สอน) → 5.3–5.4 Dijkstra ไล่ทีละรอบ → 5.6–5.7 A* → 5.8–5.9 loop invariant → แม่แบบ 5.11'],
+ ['พัก 20 นาที','กินข้าว ยืดเส้น'],
+ ['+ 55 นาที','ส่วน 2 ละโมบ: 2.3 → 2.4 (ตาราง 6 ช่อง ทีละช่อง จุดที่ยังทำไม่ได้) → 2.5 ฝึก 3 ชุด → 2.6 กฎที่ดูดีแต่ผิด'],
+ ['+ 50 นาที','ส่วน 3 ฮัฟแมน: 3.3 ขั้นตอน → 3.4 อ่านรหัส → 3.5 นับบิต → 3.6 เข้ารหัส/ถอดรหัส → แม่แบบ 3.8'],
+ ['+ 70 นาที','ส่วน 1: 1.2 ตารางประเภทปัญหา · 1.4–1.5 RAM / Big-O · 1.7 3E · 1.8 ปริภูมิสถานะ + ศัพท์สถานะ · <b>1.11 การอบอ่อน (อาจารย์ให้ดู)</b> · แม่แบบ 1.12'],
+ ['+ 50 นาที','ส่วน 6 (AI): 6.1 นโยบาย → 6.3 ตรวจก่อนเชื่อ → 6.4 ประกาศ → 6.6 แม่แบบ ก/ข + เฉลยสถานการณ์ 1–2'],
+ ['+ 50 นาที','แท็บ "ฝึกข้อสอบ": ทำส่วน 4, 5, 2 บนกระดาษ จับเวลา แล้วค่อยเทียบเฉลย'],
+ ['+ 20 นาที','แท็บ "ควิซ" + แท็บ "จดลงหนังสือ" คัดของลงเล่ม พิมพ์ cheat sheet แนบหนังสือ'],
+ ['ก่อนนอน','เตรียมของ: หนังสือ + โน้ต/cheat sheet ที่ติดแน่น + ปากกา บัตร เข้านอนเร็ว'],
+ ['เช้า','อ่าน cheat sheet 20 นาที (ไม่เรียนเนื้อหาใหม่) เดินทางถึงห้อง 7310 ก่อน 08:40'],
+ ['ถ้าเวลาเหลือน้อย','อ่านเฉพาะแม่แบบคำตอบท้ายแต่ละส่วน (4.13, 5.11, 2.4–2.5, 3.8, 1.12, 6.6) + ทำตาราง DP กับตารางละโมบอย่างละ 2 ชุด']];
+function initOverview(){
+  const X=F.exam; $('#ovWhen').textContent=X.when+' • '+X.scale;
+  $('#ovCards').innerHTML=
+   '<div class="card"><h4>เอาเข้าห้องได้</h4><ul>'+X.allowed.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul></div>'+
+   '<div class="card"><h4>ห้ามเด็ดขาด</h4><ul>'+X.banned.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul></div>'+
+   '<div class="card"><h4>กฎทองการตอบ</h4><p>'+esc(X.rule)+'</p><p class="note">'+esc(X.overflow)+'</p></div>'+
+   '<div class="card"><h4>รูปแบบคำตอบที่ได้คะแนน</h4><ol><li><b>ความหมาย</b>: เขียนว่าโจทย์ต้องการอะไร ด้วยภาษาของสถานการณ์</li><li><b>เลือกวิธี + เหตุผล</b> หนึ่งประโยค</li><li><b>ทำ</b>: ตาราง ไล่ขั้น รหัสเทียม แสดงทุกขั้น</li><li><b>สรุปกลับเข้าสถานการณ์</b> พร้อมหน่วย</li></ol></div>';
+  let tot=0,mins=0; const rows=P.map((p,i)=>{tot+=p.pts;mins+=p.mins;return '<tr><td style="text-align:left"><b>'+p.no+'</b> '+esc(p.title)+'</td><td>'+p.pts+' <span class="note">(→ '+(p.pts/5).toFixed(1)+')</span></td><td style="text-align:left">'+esc(p.fmt)+'</td><td>'+p.mins+' นาที</td><td><button class="btn main" data-ln="'+i+'">บทเรียนเต็ม</button> <button class="btn" data-go="'+i+'">สรุป</button></td></tr>'});
+  $('#ovParts').innerHTML='<tr><th style="text-align:left">ส่วน</th><th>คะแนนดิบ</th><th style="text-align:left">รูปแบบ</th><th>เวลาแนะนำ</th><th></th></tr>'+rows.join('')+'<tr><th style="text-align:left">รวม</th><th>'+tot+' (→ '+tot/5+')</th><th></th><th>'+mins+' / 180 นาที</th><th></th></tr>';
+  $('#ovMath').textContent='เป้า > 80% = ได้ดิบ ≥ '+Math.ceil(tot*0.8)+' จาก '+tot+' (≥ '+(tot*0.8/5)+' จาก '+tot/5+'). เสียได้ไม่เกิน '+Math.floor(tot*0.2)+' คะแนนดิบทั้งข้อสอบ จึงไม่ต้องกลัวข้อยากข้อเดียว แต่ห้ามปล่อยว่างทั้งส่วน. เวลาแนะนำรวม '+mins+' นาที เหลือไว้ทบทวน '+(180-mins)+' นาที';
+  $('#ovParts').addEventListener('click',e=>{const l=e.target.closest('[data-ln]');if(l){goLearn(+l.dataset.ln);return}const b=e.target.closest('[data-go]');if(b)goPart(+b.dataset.go)});
+  const EM=[['A*',4,5],['Dijkstra',4,2],['Knapsack',3,2],['DP เติมตาราง',3,3],['ละโมบ (ตารางเวลา)',1,3],['เขียน loop invariant',4,7],['ฮัฟแมน',2,2],['BFS/DFS-MATRIX',4,1],['การอบอ่อน',0,10]];
+  $('#ovEmph').innerHTML=EM.map(e=>'<button class="btn" data-p="'+e[1]+'" data-s="'+e[2]+'">'+e[0]+' ›</button>').join('');
+  $('#ovEmph').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goLearn(+b.dataset.p,+b.dataset.s)});
+  const done=store.get('plan',{});
+  $('#ovPlan').innerHTML=PLAN.map((p,i)=>'<label class="'+(done[i]?'done':'')+'"><input type="checkbox" data-i="'+i+'"'+(done[i]?' checked':'')+'><span><span class="tm">'+p[0]+'</span><br><span class="tx">'+p[1]+'</span></span></label>').join('');
+  $('#ovPlan').addEventListener('change',e=>{const c=e.target;if(c.dataset.i==null)return;const d=store.get('plan',{});d[c.dataset.i]=c.checked;store.set('plan',d);c.closest('label').classList.toggle('done',c.checked)});
+  $('#ovHow').innerHTML=[['บทเรียนเต็ม (เริ่มที่นี่)','อธิบายตั้งแต่ศูนย์ จากหนังสือ + สไลด์ มีตัวอย่างเติมตาราง ข้อลองเอง ข้อผิดที่เจอบ่อย และแม่แบบคำตอบ · พิมพ์เป็น PDF ได้ทีละส่วนหรือทั้งหมด · ติ๊ก "เข้าใจแล้ว" ได้'],['สรุปรายส่วน','ฉบับย่อไว้ทบทวน: โหมดเร็วและโหมดเต็มพร้อมภาพเคลื่อนไหว'],['ลองเล่น','กดทีละขั้น: DP, Dijkstra, A*, ตารางจัดเวลา, ฮัฟแมน, loop invariant'],['ดาวน์โหลด PDF','แท็บ "บทเรียนเต็ม" มีปุ่มดาวน์โหลดเนื้อหาล้วนเป็น PDF (ทั้งเล่มหรือรายส่วน) และ cheat sheet — ไม่ต้องใช้ปุ่มพิมพ์'],['ฝึกข้อสอบ','โจทย์สไตล์อาจารย์ + เฉลย + จับเวลา'],['ควิซ','32 ข้อ ตอบแล้วรู้เหตุผลทันที'],['จดลงหนังสือ','รายการที่ต้องคัดลงเล่ม พร้อมหน้าสไลด์ต้นทาง'],['Cheat sheet','4 หน้า A4 แนวตั้ง แก้ไขและพิมพ์ได้ (ไม่ต้องแบ่งครึ่ง ผู้ใช้พิมพ์ 2-up เอง)']].map(h=>'<div class="card"><h4>'+h[0]+'</h4><p style="margin:0">'+h[1]+'</p></div>').join('')}
+
+/* ---------- SUMMARY ---------- */
+let curPart=store.get('part',3), mode=store.get('mode','quick');
+const VIZ={1:['greedy'],2:['huffman'],3:['dp'],4:['dijkstra','astar','invariant','vc']};
+const VIZN={dp:'ตาราง DP',dijkstra:'Dijkstra',astar:'A*',greedy:'ตารางจัดช่วงเวลา (ละโมบ)',huffman:'ฮัฟแมน',invariant:'Loop invariant',vc:'Vertex cover / verifier'};
+function partHtml(p,i){
+  let h='<article class="part" id="part'+i+'" data-i="'+i+'"><header><h2>'+PN(i)+' • '+esc(p.title)+'</h2><div class="meta"><span class="pill pts">'+p.pts+' คะแนนดิบ ('+(p.pts/5).toFixed(1)+')</span><span class="pill">'+esc(p.fmt)+'</span><span class="pill">เวลาแนะนำ '+p.mins+' นาที</span></div><ul class="refs">'+p.refs.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul></header>';
+  h+='<div class="toc">'+p.secs.map((s,j)=>'<button data-s="'+j+'">'+esc(s.h.split(' (')[0].split(' — ')[0])+'</button>').join('')+'</div>';
+  p.secs.forEach((s,j)=>{h+='<section class="sec" id="p'+i+'s'+j+'"><h3>'+esc(s.h)+'</h3>'+s.q+(s.f&&s.f.trim()?'<div class="hide-full">'+s.f+'</div>':'')+'</section>'});
+  const vz=VIZ[i];
+  if(vz){h+='<div class="vizwrap noprint"><h3>ลองเล่นของส่วนนี้</h3><div class="hide-quick"><p class="note">เปิดโหมด "เต็ม + ภาพเคลื่อนไหว" เพื่อเล่นตรงนี้ หรือกดไปที่แท็บ "ลองเล่น"</p><div class="chips">'+vz.map(k=>'<button class="btn" data-lab="'+k+'">'+VIZN[k]+' ›</button>').join('')+'</div></div><div class="hide-full" data-vizhost="'+i+'"></div></div>'}
+  h+='<p class="noprint"><button class="btn main" data-prac="'+(i+1)+'">ทำข้อสอบเก็งของส่วนนี้ ›</button></p></article>';return h}
+function initSummary(){
+  $('#partsHost').innerHTML=P.map(partHtml).join('');
+  $('#partChips').innerHTML=P.map((p,i)=>'<button data-i="'+i+'" aria-selected="false">'+PN(i)+'</button>').join('');
+  $('#modeChips').innerHTML='<button data-m="quick" aria-selected="false">สรุปเร็ว</button><button data-m="full" aria-selected="false">เต็ม + ภาพเคลื่อนไหว</button>';
+  F.fillTables&&F.fillTables($('#partsHost'));
+  $('#partChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPart(+b.dataset.i)});
+  $('#modeChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+  $('#partsHost').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.s!=null){const art=t.closest('.part');const el=$('#p'+art.dataset.i+'s'+t.dataset.s);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(t.dataset.lab)goLab(t.dataset.lab);else if(t.dataset.prac)goPractice(+t.dataset.prac)});
+  $('#prOne').onclick=()=>doPrint('pr-sum pr-one',()=>{$$('.part').forEach((a,i)=>a.classList.toggle('pm',i===curPart))});
+  $('#prAll').onclick=()=>doPrint('pr-sum pr-all');
+  setMode(mode);setPart(curPart,true)}
+function setMode(m){mode=m;store.set('mode',m);document.body.classList.toggle('full',m==='full');$$('#modeChips button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));if(m==='full')mountPartViz(curPart)}
+function setPart(i,noscroll){curPart=i;store.set('part',i);$$('.part').forEach((a,j)=>a.classList.toggle('on',j===i));$$('#partChips button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));if(mode==='full')mountPartViz(i);if(!noscroll)window.scrollTo(0,0)}
+function mountPartViz(i){const host=$('[data-vizhost="'+i+'"]');if(!host||host.dataset.mounted)return;host.dataset.mounted=1;const vz=VIZ[i];
+  host.innerHTML=vz.map(k=>'<details class="q" '+(vz.length===1?'open':'')+'><summary>'+VIZN[k]+'</summary><div data-viz="'+k+'"></div></details>').join('');
+  $$('details',host).forEach(d=>{const go=()=>{F.mountAll&&F.mountAll(d)};d.addEventListener('toggle',()=>{if(d.open)go()});if(d.open)go()})}
+function goPart(i,s){show('summary');setPart(i,true);setTimeout(()=>{const el=s!=null?$('#p'+i+'s'+s):$('#part'+i);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+
+/* ---------- LAB ---------- */
+const LAB=[['dp','ตาราง DP','Knapsack, ทอนเหรียญ/ขนาดยา, LCS, edit distance, grid, ตารางงานมีคุณค่า, Bellman–Ford: ดูว่าแต่ละช่องอ่านช่องไหน และย้อนรอยอย่างไร (ส่วน 4 — ใหญ่สุด)'],
+ ['dijkstra','Dijkstra','รหัสเทียม RAM 17 บรรทัดของอาจารย์ ไฮไลต์บรรทัดที่ทำงานอยู่ ลองชุด "มีเส้นติดลบ" เพื่อดูว่าพังตรงไหน (ส่วน 5)'],
+ ['astar','A*','f = g + h เลือก f ต่ำสุด ลองชุด "h ประมาณเกิน" เห็นว่าคำตอบผิด และชุด h = 0 กลายเป็น Dijkstra (ส่วน 5)'],
+ ['greedy','ตารางจัดช่วงเวลา','ตารางตรวจ (ช่างว่างก่อน/หลัง) แบบ Lab 3: เทียบกฎจบเร็วสุด กับกฎที่ดูดีแต่ผิด (ส่วน 2 — จุดอ่อนที่ต้องซ้อม)'],
+ ['huffman','ฮัฟแมน','รวมสองกลุ่มที่ถี่น้อยสุด ซ้ายได้ 0 ขวาได้ 1 ดูต้นไม้และจำนวนบิตเทียบรหัสยาวเท่ากัน (ส่วน 3)'],
+ ['invariant','Loop invariant','ดูว่าเงื่อนไขจริง ก่อนเข้าทุกรอบ และบั๊ก best := 0 ทำให้ invariant ไม่จริงตั้งแต่ต้นอย่างไร (ส่วน 5)'],
+ ['vc','Vertex cover / verifier','ตัวตรวจคำตอบ O(n+m) และ 2-approximation ทีละเส้น (ส่วน 5)']];
+let curLab=null;
+function initLab(){ $('#labChips').innerHTML=LAB.map(l=>'<button data-k="'+l[0]+'" aria-selected="false">'+l[1]+'</button>').join('');
+  $('#labHost').innerHTML=LAB.map(l=>'<div class="card" data-lab="'+l[0]+'" style="display:none"><div data-viz="'+l[0]+'"></div></div>').join('');
+  $('#labChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLab(b.dataset.k)});
+  setLab(curLab||store.get('lab','dp'))}
+function setLab(k){curLab=k;store.set('lab',k);$$('#labChips button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));$$('#labHost>.card').forEach(c=>{const on=c.dataset.lab===k;c.style.display=on?'':'none';if(on&&F.mountAll)F.mountAll(c)});const l=LAB.find(x=>x[0]===k);$('#labDesc').textContent=l?l[2]:''}
+function goLab(k){curLab=k;show('lab');if(inited.lab)setLab(k)}
+
+/* ---------- PRACTICE ---------- */
+let prSel=0,prTimer=null;
+function initPractice(){
+  $('#prChips').innerHTML='<button data-p="0" aria-selected="false">ทั้งหมด</button>'+F.practice.map(g=>'<button data-p="'+g.part+'" aria-selected="false">'+PN(g.part-1)+'</button>').join('');
+  $('#prChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderPractice(+b.dataset.p)});
+  $('#prAns').onclick=()=>{const ds=$$('#prHost details.q');const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$('#prAns').textContent=open?'ซ่อนเฉลยทั้งหมด':'เปิดเฉลยทั้งหมด'};
+  $('#prPrintQ').onclick=()=>doPrint('pr-prac',()=>{$$('#prHost details.q').forEach(d=>d.open=false)});
+  $('#prPrintA').onclick=()=>doPrint('pr-prac',()=>{$$('#prHost details.q').forEach(d=>d.open=true)});
+  $('#prHost').addEventListener('click',e=>{const t=e.target.closest('[data-timer]');if(t)startTimer(+t.dataset.timer,t);});
+  $('#prHost').addEventListener('change',e=>{const c=e.target;if(!c.dataset.done)return;const d=store.get('prdone',{});d[c.dataset.done]=c.checked;store.set('prdone',d);c.closest('.item').classList.toggle('done',c.checked)});
+  renderPractice(prSel)}
+function renderPractice(p){prSel=p;$$('#prChips button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===p));const done=store.get('prdone',{});
+  $('#prHost').innerHTML=F.practice.filter(g=>!p||g.part===p).map(g=>{const pp=P[g.part-1];
+   return '<h3 class="prc-head">'+esc(g.title)+' <span class="pill pts">'+pp.pts+' คะแนน</span> <button class="btn noprint" data-timer="'+g.part+'">⏱ จับเวลา '+pp.mins+' นาที</button></h3>'+
+    g.items.map(it=>'<div class="item'+(done[it.id]?' done':'')+'"><div class="hd"><b class="id">ข้อ '+it.id+'</b><span class="pill">'+it.pts+' คะแนน</span><b>'+esc(it.t)+'</b><span class="sp" style="flex:1"></span><label class="f noprint"><input type="checkbox" data-done="'+it.id+'"'+(done[it.id]?' checked':'')+'> ทำแล้ว</label></div><div>'+it.q+'</div><details class="q"><summary>ดูเฉลย</summary>'+it.a+'</details></div>').join('')}).join('');
+  F.fillTables&&F.fillTables($('#prHost'))}
+function startTimer(part,btn){clearInterval(prTimer);let left=P[part-1].mins*60;const box=$('#prTimerBox');
+  const draw=()=>{const m=Math.floor(left/60),s=left%60;box.innerHTML='⏱ '+PN(part-1)+' เหลือ <b>'+m+':'+String(s).padStart(2,'0')+'</b>'};draw();
+  prTimer=setInterval(()=>{left--;if(left<=0){clearInterval(prTimer);box.innerHTML='<span class="bad">หมดเวลา '+PN(part-1)+' — ไปส่วนต่อไป</span>'}else draw()},1000)}
+function goPractice(p){prSel=p;show('practice');if(inited.practice)renderPractice(p)}
+
+/* ---------- QUIZ ---------- */
+let qzSel=0,qzOrder=[],qzAns={};
+function initQuiz(){
+  $('#qzChips').innerHTML='<button data-p="0" aria-selected="false">ทั้งหมด</button>'+P.map((p,i)=>'<button data-p="'+(i+1)+'" aria-selected="false">'+PN(i)+'</button>').join('');
+  $('#qzChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzSel=+b.dataset.p;qzAns={};renderQuiz(true)}});
+  $('#qzShuf').onclick=()=>{qzAns={};renderQuiz(true,true)};$('#qzReset').onclick=()=>{qzAns={};renderQuiz(true)};
+  $('#qzHost').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=+b.dataset.q;if(qzAns[q]!=null)return;qzAns[q]=+b.dataset.o;paintQuiz()});
+  renderQuiz(true)}
+function renderQuiz(reset,shuffle){$$('#qzChips button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===qzSel));
+  qzOrder=F.quiz.map((q,i)=>i).filter(i=>!qzSel||F.quiz[i].p===qzSel);
+  if(shuffle)for(let i=qzOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qzOrder[i],qzOrder[j]]=[qzOrder[j],qzOrder[i]]}
+  paintQuiz()}
+function paintQuiz(){let ok=0,n=0;
+  $('#qzHost').innerHTML=qzOrder.map((qi,k)=>{const q=F.quiz[qi],a=qzAns[qi];if(a!=null){n++;if(a===q.a)ok++}
+   return '<div class="item"><div class="hd"><b class="id">'+(k+1)+'</b><span class="pill">'+PN(q.p-1)+'</span></div><p style="margin:2px 0 6px"><b>'+esc(q.q)+'</b></p>'+q.o.map((o,j)=>'<button class="opt'+(a!=null?(j===q.a?' right':(j===a?' wrong':'')):'')+'" data-q="'+qi+'" data-o="'+j+'"'+(a!=null?' aria-disabled="true"':'')+'>'+'<span class="kb">'+'กขคง'[j]+'</span> '+esc(o)+'</button>').join('')+(a!=null?'<div class="say"><span class="tag">'+(a===q.a?'ถูก':'ยังไม่ถูก')+'</span><div>'+esc(q.w)+'</div></div>':'')+'</div>'}).join('');
+  $('#qzScore').textContent=n?('ถูก '+ok+' จาก '+n+' ที่ตอบ (ทั้งหมด '+qzOrder.length+' ข้อ)'+(n===qzOrder.length?' — '+Math.round(100*ok/n)+'%':'')):'ยังไม่ได้ตอบ ('+qzOrder.length+' ข้อ)'}
+
+/* ---------- BOOK ---------- */
+let bkSel=0;
+function initBook(){
+  $('#bkRules').innerHTML='<h4>กติกา</h4><ul>'+F.book.rules.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+  $('#bkChips').innerHTML='<button data-p="0" aria-selected="false">ทั้งหมด</button>'+P.map((p,i)=>'<button data-p="'+(i+1)+'" aria-selected="false">'+PN(i)+'</button>').join('')+'<button data-p="-1" aria-selected="false">ยังไม่ได้จด</button>';
+  $('#bkChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bkSel=+b.dataset.p;renderBook()}});
+  $('#bkHost').addEventListener('change',e=>{const c=e.target;if(c.dataset.k==null)return;const d=store.get('book',{});d[c.dataset.k]=c.checked;store.set('book',d);renderBook(true)});
+  renderBook()}
+function renderBook(keep){const d=store.get('book',{}),items=F.book.items;$$('#bkChips button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===bkSel));
+  const n=items.filter((_,i)=>d[i]).length;$('#bkBar').style.width=(100*n/items.length)+'%';$('#bkCount').textContent='จดแล้ว '+n+' / '+items.length;
+  const y=window.scrollY;
+  $('#bkHost').innerHTML=items.map((it,i)=>({it,i})).filter(o=>bkSel===0||(bkSel===-1?!d[o.i]:o.it.p===bkSel)).map(o=>'<label class="bk'+(d[o.i]?' done':'')+'"><input type="checkbox" data-k="'+o.i+'"'+(d[o.i]?' checked':'')+'><span><span class="pill">'+PN(o.it.p-1)+'</span> <span class="w">'+esc(o.it.what)+'</span><br><span>จดที่: '+esc(o.it.where)+'</span><br><span class="s">ต้นทาง: '+esc(o.it.src)+'</span></span></label>').join('')||'<p class="ok">จดครบแล้ว</p>';
+  if(keep)window.scrollTo(0,y)}
+
+/* ---------- VOCAB ---------- */
+function initVocab(){const draw=()=>{const q=$('#vcQ').value.trim().toLowerCase();const rows=F.vocab.filter(v=>!q||(v[0]+' '+v[1]).toLowerCase().indexOf(q)>=0);
+  $('#vcT').innerHTML='<tr><th style="width:32%">คำ</th><th>ความหมาย / ใช้ตอบอย่างไร</th></tr>'+rows.map(v=>'<tr><td><b>'+esc(v[0])+'</b></td><td>'+esc(v[1])+'</td></tr>').join('');$('#vcN').textContent=rows.length+' / '+F.vocab.length+' คำ'};
+  $('#vcQ').addEventListener('input',draw);draw()}
+
+/* ---------- CHEAT ---------- */
+function initCheat(){$('#chList').innerHTML=['Dijkstra รหัสเทียม RAM + ข้อจำกัดน้ำหนักติดลบ','A* (f = g + h) และเงื่อนไข admissible / consistent','BFS/DFS-MATRIX ของอาจารย์ + นับขั้นแบบ RAM','สูตร DP: knapsack, ทอนเหรียญ, LCS, edit distance, grid, ตารางงานมีคุณค่า, Bellman–Ford','ตารางตรวจจัดช่วงเวลา + ตัวอย่างหักล้างของกฎที่ผิด','ฮัฟแมน: ขั้นตอน + ตัวอย่างอาจารย์','Loop invariant 3 ขั้น + ตัวอย่าง','การอบอ่อน (simulated annealing): exp(−Δ/T) + พารามิเตอร์','ศัพท์สถานะ: problem state / vertex state, frontier','ตารางเบาะแสโจทย์ → ประเภทปัญหา, 3E, ตารางเวลา','แม่แบบนโยบาย AI และคำตอบส่วน 6'].map(x=>'<li>'+esc(x)+'</li>').join('')}
+
+/* ---------- LEARN ---------- */
+const LORDER=[0,1,2,3,4,5]; let curLn=store.get('ln',0);
+const lnDone=()=>store.get('lndone',{});
+function lnHtml(p,i){const ls=F.lessons&&F.lessons['p'+(i+1)];
+  if(!ls)return '<article class="lpart" id="lpart'+i+'" data-i="'+i+'"><header><h2>'+PN(i)+' • '+esc(p.title)+'</h2></header><p class="note">บทเรียนส่วนนี้ยังอยู่ระหว่างเขียน ระหว่างนี้อ่านจากแท็บ "สรุปรายส่วน" ได้เลย</p></article>';
+  const d=lnDone();
+  let h='<article class="lpart" id="lpart'+i+'" data-i="'+i+'"><header><h2>'+PN(i)+' • '+esc(p.title)+'</h2><div class="meta"><span class="pill pts">'+p.pts+' คะแนนดิบ ('+(p.pts/5).toFixed(1)+')</span><span class="pill">อ่านประมาณ '+ls.mins+' นาที</span><span class="pill">'+ls.secs.length+' หัวข้อ</span></div>'+ls.intro+'</header>';
+  h+='<div class="toc noprint">'+ls.secs.map((s,k)=>'<button data-s="'+k+'">'+esc(s.no+' '+(s.short||s.h))+'</button>').join('')+'</div>';
+  ls.secs.forEach((s,k)=>{const id=(i+1)+'-'+k;h+='<section class="lsec" id="ls'+i+'-'+k+'"><h3><span class="no">'+esc(s.no)+'</span>'+esc(s.h)+'<span class="mn">'+(s.min?s.min+' นาที':'')+'</span></h3>'+s.html+'<label class="dn noprint"><input type="checkbox" data-l="'+id+'"'+(d[id]?' checked':'')+'> เข้าใจหัวข้อนี้แล้ว</label></section>'});
+  h+='<p class="noprint"><button class="btn main" data-prac="'+(i+1)+'">ไปทำข้อสอบเก็งของส่วนนี้ ›</button> <button class="btn" data-sum="'+i+'">ดูสรุปสั้นของส่วนนี้ ›</button></p></article>';return h}
+function lnProg(){const d=lnDone();$$('#lnChips button').forEach(b=>{const i=+b.dataset.i,ls=F.lessons&&F.lessons['p'+(i+1)];const n=ls?ls.secs.filter((_,k)=>d[(i+1)+'-'+k]).length:0;const t=ls?ls.secs.length:0;b.querySelector('small').textContent=ls?(n+'/'+t+' หัวข้อ'):'กำลังเขียน'})}
+function initLearn(){
+  $('#lnChips').innerHTML=LORDER.map(i=>'<button class="ln-chip" data-i="'+i+'" aria-selected="false">'+PN(i)+' · '+P[i].pts+' คะแนน<small></small></button>').join('');
+  $('#lnHost').innerHTML=P.map(lnHtml).join('');
+  F.fillTables&&F.fillTables($('#lnHost'));
+  $('#lnChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLn(+b.dataset.i)});
+  $('#lnHost').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.s!=null){const art=t.closest('.lpart');const el=$('#ls'+art.dataset.i+'-'+t.dataset.s);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(t.dataset.prac)goPractice(+t.dataset.prac);else if(t.dataset.sum)goPart(+t.dataset.sum)});
+  $('#lnHost').addEventListener('change',e=>{const c=e.target;if(!c.dataset.l)return;const d=lnDone();d[c.dataset.l]=c.checked;store.set('lndone',d);lnProg()});
+  setLn(curLn,true);lnProg()}
+function setLn(i,noscroll){curLn=i;store.set('ln',i);$$('.lpart').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));$$('#lnChips button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
+  const art=$('#lpart'+i);if(art&&F.mountAll&&!art.dataset.mounted){art.dataset.mounted=1;F.mountAll(art)}
+  if(!noscroll)window.scrollTo(0,0)}
+function goLearn(i,s){show('learn');setLn(i,true);setTimeout(()=>{const el=s!=null?$('#ls'+i+'-'+s):$('#lpart'+i);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+
+const INIT={overview:initOverview,learn:initLearn,summary:initSummary,lab:initLab,practice:initPractice,quiz:initQuiz,book:initBook,vocab:initVocab,cheat:initCheat};
+
+/* ---------- print ---------- */
+function doPrint(cls,before){if(!canPrint)return;const c=cls.split(' ');document.body.classList.add(...c);if(before)before();
+  const undo=()=>{document.body.classList.remove(...c,'pr-sum','pr-one','pr-all','pr-prac','pr-learn');$$('.lpart.pm').forEach(a=>a.classList.remove('pm'));$$('.part.pm').forEach(a=>a.classList.remove('pm'));window.removeEventListener('afterprint',undo)};
+  window.addEventListener('afterprint',undo);setTimeout(()=>window.print(),80)}
+
+show(location.hash.slice(1)||'overview');
+})();
+</script>
+<script>
+/* PDF download: normal links on GitHub Pages / local; in a read-only viewer (no print) save through the host's downloads capability */
+(function(){
+  function msg(t){document.querySelectorAll('.dlmsg').forEach(function(m){m.textContent=t})}
+  document.addEventListener('click',async function(e){
+    var a=e.target.closest&&e.target.closest('a[data-pdf]'); if(!a) return;
+    if(!document.body.classList.contains('noprint-env')) return;
+    e.preventDefault();
+    var href=a.getAttribute('href'), name=href.split('/').pop();
+    try{
+      var dl=window.claude&&await window.claude.use('downloads');
+      if(!dl){msg('มุมมองนี้ดาวน์โหลดไฟล์ไม่ได้ — เปิดลิงก์ในเบราว์เซอร์ หรือใช้ไฟล์ PDF ที่ส่งในแชท');return}
+      msg('กำลังเตรียมไฟล์ '+name+' …');
+      var r=await fetch(href); if(!r.ok) throw {code:'fetch_'+r.status};
+      await dl.save({filename:name,data:await r.blob()});
+      msg('บันทึกแล้ว: '+name);
+    }catch(err){ msg(err&&err.code==='declined'?'ยกเลิกการบันทึก':'บันทึกไม่สำเร็จ ('+((err&&err.code)||'error')+') ลองกดอีกครั้ง'); }
+  });
+})();
+</script>
+</body>
+</html>

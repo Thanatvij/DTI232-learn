@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTI232 Cheat sheet ปลายภาค 4 หน้า</title>
+<style>
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2);font-weight:400;unicode-range:U+0E00-0E7F}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-thai-thai-600-normal.woff2);font-weight:600;unicode-range:U+0E00-0E7F}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2);font-weight:700;unicode-range:U+0E00-0E7F}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-thai-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:P;src:url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:M;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+@page{size:A4 portrait;margin:0}
+:root{--fs:9.10pt}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#d9dde3;font-family:P,"IBM Plex Sans Thai","Noto Sans Thai","Sukhumvit Set",Tahoma,sans-serif;color:#111}
+.bar{position:sticky;top:0;z-index:9;background:#1B2A4A;color:#fff;padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.bar button{font:inherit;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;background:#fff;color:#1B2A4A;font-weight:600}
+.bar .st{margin-left:auto}.bar .warn{background:#FFD84D;color:#111;padding:3px 8px;border-radius:6px;font-weight:600}
+.sheet{display:contents}
+.page{width:210mm;height:297mm;margin:12px auto;background:#fff;padding:4.5mm 4.5mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.col{overflow:hidden;font-size:var(--fs);line-height:1.28;outline:none}
+.col.over{box-shadow:inset 0 -6px 0 #e11d48}
+h1{font-size:1.14em;margin:0 0 .6mm;padding:.4mm 1.8mm;background:#1B2A4A;color:#fff;border-radius:1mm;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1:not(:first-child){margin-top:1.4mm}
+h2{font-size:1.02em;margin:1mm 0 .2mm;font-weight:700;border-bottom:.3mm solid #1B2A4A}
+p{margin:.2mm 0}
+ul,ol{margin:.2mm 0;padding-left:3.6mm}li{margin:0}
+sub,sup{line-height:0;font-size:.75em}
+pre{font-family:M,monospace;font-size:.88em;line-height:1.2;margin:.4mm 0;padding:.6mm 1.2mm;background:#f2f4f7;border-radius:1mm;white-space:pre-wrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table{border-collapse:collapse;width:100%;font-size:.94em;margin:.4mm 0}
+td,th{border:.2mm solid #8d96a3;padding:.1mm .9mm;text-align:left;vertical-align:top}
+th{background:#e8ebf0;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.dp{width:auto}table.dp td{text-align:center;min-width:3.4mm}table.dp th{white-space:nowrap}
+table.dp td.p{background:#bfe6cf;font-weight:700;outline:.35mm solid #1f7a4d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box{background:#f2f4f7;border-radius:1mm;padding:.6mm 1.5mm;margin:.4mm 0;border-left:.9mm solid #1B2A4A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.g2{display:grid;grid-template-columns:auto 1fr;gap:1.6mm;align-items:start}
+svg{display:block}b{font-weight:700}
+@media print{
+  body{background:#fff}.bar{display:none}
+  .page{margin:0;box-shadow:none;page-break-after:always}.page:last-child{page-break-after:auto}
+  .col.over{box-shadow:none}
+}
+</style></head><body>
+<div class="bar" id="bar">
+  <b>Cheat sheet ปลายภาค 4 หน้า — คลิกที่ข้อความเพื่อแก้ไขได้</b>
+  <button onclick="fs(-0.1)">ตัวอักษร −</button><button onclick="fs(0.1)">ตัวอักษร +</button>
+  <button onclick="autofit()">ปรับให้เต็มพอดีหน้า</button>
+  <button onclick="window.print()">พิมพ์ 4 หน้า (A4 แนวตั้ง) — ตั้งค่าพิมพ์ "2 หน้าต่อแผ่น" เองได้</button>
+  <button onclick="resetEdits()" id="rst">ล้างการแก้ไข</button>
+  <span class="st" id="st"></span>
+</div>
+<div class="sheet">
+<div class="page"><div class="col" contenteditable="true"><h1>ส่วน 4 · DP (32 คะแนน) — วิธีคิด + Knapsack</h1>
+<div class="box"><b>DP = จดคำตอบของโจทย์ย่อยที่ซ้ำกันลงตาราง ไม่คิดซ้ำ.</b> ก่อนเขียนประกาศ 4 อย่าง: ① input ② output + หน่วย ③ ตัวแปร ④ <b>"1 ช่องของ F ตอบคำถามอะไร"</b></div>
+<h2>7 คำถามออกแบบ DP (สไลด์ DP II น.8)</h2>
+<p>① <b>สถานะ</b>: ช่องหนึ่งตอบอะไร ② <b>ทางเลือกสุดท้าย</b>: โจทย์ย่อยนี้เลือกอะไรได้บ้าง ③ <b>ความสัมพันธ์</b>: ช่องนี้มาจากช่องไหน ④ <b>กรณีฐาน</b> ⑤ <b>ลำดับเติม</b>: ช่องที่ต้องใช้พร้อมก่อน ⑥ <b>ย้อนคำตอบ</b>: รู้ได้ไงว่าเลือกอะไร ⑦ <b>ต้นทุน</b>: จำนวนช่อง × เวลาต่อช่อง</p>
+<p><b>ดัชนีวิชานี้เริ่ม 1:</b> ส่วนต้นยาว i,j ใช้ F[i+1][j+1] (0 เป็นค่า ไม่ใช่ดัชนี). ตารางในแผ่นนี้เขียน F[i][j] = ยาว i,j — ถ้าข้อสอบใช้แบบ +1 ให้เลื่อนทุกดัชนี +1</p>
+<h2>Knapsack 0/1 (อาจารย์ย้ำ — ต้องเติมตารางได้)</h2>
+<p>ของ i ชิ้น หนัก w<sub>i</sub> ค่า v<sub>i</sub> เลือกชิ้นละครั้ง รวมหนัก ≤ W ให้ค่ามากสุด · <b>F[i][w]</b> = ค่ารวมมากสุดจากของ i ชิ้นแรก ความจุ w</p>
+<div class="box">w<sub>i</sub> &gt; w : F[i][w] = F[i−1][w] (ใส่ไม่ได้)<br>ไม่งั้น : F[i][w] = max( F[i−1][w] , v<sub>i</sub> + F[i−1][w−w<sub>i</sub>] )<br>ฐาน F[0][w] = F[i][0] = 0 · คำตอบ F[n][W] · เติมทีละแถว ซ้าย→ขวา</div>
+<table class="dp"><tbody><tr><th>i\w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><th>0</th><td class="p">0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>A(1,1)</th><td class="p">0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th>B(3,4)</th><td>0</td><td>1</td><td>1</td><td class="p">4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr><tr><th>C(4,5)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>6</td><td>6</td><td class="p">9</td></tr><tr><th>D(5,7)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>7</td><td>8</td><td class="p">9</td></tr></tbody></table>
+<p>ตัวอย่างหนังสือ น.38 (W=7) ช่องเขียว = ย้อนรอย จาก F[4][7] = 9: เท่ากับ F[3][7] → <b>ไม่เลือก D</b>; ต่างจาก F[2][7] → <b>เลือก C</b> เหลือ 7−4=3; F[2][3] ต่างจาก F[1][3] → <b>เลือก B</b> เหลือ 0 ⇒ <b>{B,C} ค่า 9 หนัก 7</b>.</p>
+<p>อ่านหนึ่งช่อง F[3][7]: ไม่เลือก C = F[2][7] = 5; เลือก C = 5 + F[2][3] = 5+4 = 9 → 9</p>
+<p>เวลา/ที่ <b>Θ(nW)</b> — pseudo-polynomial (W เป็น "ค่า" ไม่ใช่ขนาดอินพุต) · เตรียมตอบ "ทำไมไม่ละโมบ": W=8, P(2,3) Q(3,4) R(4,5) S(5,8): ละโมบตามค่า/หนัก ได้ S+P = 11 แต่ DP ได้ Q+S = <b>12</b>.</p>
+<p><b>ตัวอย่างฝึก (ข้อสอบมักให้ ของ 4 ชิ้น W≈8):</b> W=8 P(2,3) Q(3,4) R(4,5) S(5,8) — ช่องเขียวคือย้อนรอย ⇒ <b>เลือก Q, S = 12</b> หนัก 8</p>
+<table class="dp"><tbody><tr><th>i\w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>0</th><td class="p">0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>P(2,3)</th><td class="p">0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><th>Q(3,4)</th><td>0</td><td>0</td><td>3</td><td class="p">4</td><td>4</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><th>R(4,5)</th><td>0</td><td>0</td><td>3</td><td class="p">4</td><td>5</td><td>7</td><td>8</td><td>9</td><td>9</td></tr><tr><th>S(5,8)</th><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>8</td><td>8</td><td>11</td><td class="p">12</td></tr></tbody></table>
+<p><b>วิธีเติมให้เร็ว:</b> เขียนหัวแถว (ของ + หนัก,ค่า) กับหัวคอลัมน์ 0..W ก่อน · เติมแถว 0 และคอลัมน์ 0 เป็น 0 · แต่ละช่องเขียนสั้น ๆ ว่า "ไม่เลือก = …, เลือก = …+… = …" (ใช้ตอบข้อ "อธิบายหนึ่งช่อง") · อ่านคำตอบที่ F[n][W]</p>
+<h1>ส่วน 4 · ทอนเหรียญ · LCS · Edit distance · Grid</h1>
+<h2>ทอนเหรียญ / ขนาดยา (จำนวนน้อยสุด หรือ ต้นทุนต่ำสุด)</h2>
+<div class="box">F[0]=0 · F[x] = min ของ ( F[x−c] + ต้นทุนของ c ) ทุกเหรียญ c ≤ x (นับเหรียญ: ต้นทุน=1) · เก็บ choice[x] ไว้ย้อน · คำตอบ F[T] · Θ(T·k)</div>
+<table class="dp"><tbody><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><th>F[x]</th><td>0</td><td>1</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr><tr><th>choice</th><td>–</td><td>1</td><td>1</td><td>3</td><td>4</td><td>1</td><td>3</td><td>3</td><td>4</td><td>1</td><td>3</td></tr></tbody></table>
+<p>เหรียญ {1,3,4} ยอด 6: choice[6]=3 → x=3, choice=3 → 0 ⇒ <b>3+3 = 2 เหรียญ</b> (ละโมบ 4+1+1 = 3 เหรียญ ผิด). ขนาดยา D=[1,3,4] ราคา P=[1,2,5] T=6: <b>3+3 = 4 บาท</b> ดีกว่า 4+1+1 = 7.</p>
+<table class="dp"><tbody><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>F[x] บาท</th><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td></tr><tr><th>choice</th><td>–</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td>3</td></tr></tbody></table></div><div class="col" contenteditable="true"><pre>// RAM (DP II น.81) ดัชนีเริ่ม 1: F[x+1] เก็บยอด x
+declare F[1..T+1], choice[1..T+1]
+F[1] ← 0 ; F[2..T+1] ← ∞
+for x ← 1 to T
+  for t ← 1 to k
+    c ← A[t]
+    if c ≤ x then cand ← F[x−c+1] + 1
+      if cand &lt; F[x+1] then F[x+1] ← cand ; choice[x+1] ← c</pre>
+<h2>LCS — ลำดับย่อยร่วมที่ยาวสุด (เรียงตามลำดับ ข้ามได้)</h2>
+<div class="box">A[i] = B[j] : F[i][j] = F[i−1][j−1] + 1 · ไม่ตรง : max( F[i−1][j] , F[i][j−1] ) · แถว/คอลัมน์ 0 = 0 · Θ(mn)</div>
+<div class="g2"><table class="dp"><tbody><tr><th>A\B</th><th>∅</th><th>A</th><th>C</th></tr><tr><th>∅</th><td class="p">0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>0</td><td class="p">1</td><td>1</td></tr><tr><th>B</th><td>0</td><td class="p">1</td><td>1</td></tr><tr><th>C</th><td>0</td><td>1</td><td class="p">2</td></tr></tbody></table><p style="margin:0">ABC กับ AC: ย้อนจาก (3,2): ตรงกัน → ทแยง เก็บอักษร; ไม่ตรง → ไปช่องที่ค่ามากกว่า ⇒ <b>LCS = AC ยาว 2</b></p></div>
+<h2>Edit distance — ลบ / เพิ่ม / แทน อย่างละ 1</h2>
+<div class="box">F[i][0]=i · F[0][j]=j · A[i]=B[j] : F[i−1][j−1] · ไม่ตรง : 1 + min( บน=ลบ , ซ้าย=เพิ่ม , ทแยง=แทน )</div>
+<div class="g2"><table class="dp"><tbody><tr><th>A\B</th><th>∅</th><th>C</th><th>U</th><th>T</th></tr><tr><th>∅</th><td class="p">0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>C</th><td>1</td><td class="p">0</td><td>1</td><td>2</td></tr><tr><th>A</th><td>2</td><td>1</td><td class="p">1</td><td>2</td></tr><tr><th>T</th><td>3</td><td>2</td><td>2</td><td class="p">1</td></tr></tbody></table><p style="margin:0">CAT→CUT = <b>1</b> (แทน A ด้วย U). ตรวจเอง: FARM→FRAME = 3, TEA→EAT = 2</p></div>
+<h2>เส้นทางต้นทุนต่ำสุดบนตาราง (เดินขวา/ลง)</h2>
+<div class="box">F[r][c] = ค่าช่อง(r,c) + min( F[r−1][c] , F[r][c−1] ) (ขอบมีทางเดียว) · F[1][1] = ค่าช่องนั้น</div>
+<div class="g2"><table class="dp"><tbody><tr><th>ค่า</th><th>1</th><th>2</th><th>3</th></tr><tr><th>1</th><td>1</td><td>3</td><td>1</td></tr><tr><th>2</th><td>1</td><td>5</td><td>1</td></tr><tr><th>3</th><td>4</td><td>2</td><td>1</td></tr></tbody></table><table class="dp"><tbody><tr><th>F</th><th>1</th><th>2</th><th>3</th></tr><tr><th>1</th><td class="p">1</td><td class="p">4</td><td class="p">5</td></tr><tr><th>2</th><td>2</td><td>7</td><td class="p">6</td></tr><tr><th>3</th><td>6</td><td>8</td><td class="p">7</td></tr></tbody></table></div>
+<p>คำตอบ F[3][3] = <b>7</b> (ย้อนไปช่องที่ค่าน้อยกว่าทีละก้าว) · ตัวอย่างฝึก 3×4 [[2,1,3,4],[5,2,1,2],[3,4,2,1]] ⇒ <b>9</b> (ช่องเขียว)</p>
+<div class="g2"><table class="dp"><tbody><tr><th>ค่า</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td>2</td><td>1</td><td>3</td><td>4</td></tr><tr><th>2</th><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><th>3</th><td>3</td><td>4</td><td>2</td><td>1</td></tr></tbody></table><table class="dp"><tbody><tr><th>F</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td class="p">2</td><td class="p">3</td><td>6</td><td>10</td></tr><tr><th>2</th><td>7</td><td class="p">5</td><td class="p">6</td><td class="p">8</td></tr><tr><th>3</th><td>10</td><td>9</td><td>8</td><td class="p">9</td></tr></tbody></table></div>
+<h1>ส่วน 4 · งานมีคะแนน · Bellman–Ford · วิธีตอบ DP</h1>
+<h2>Weighted interval — งานมีคะแนน เลือกไม่ทับกันให้ได้คะแนนสูงสุด</h2>
+<p>เรียงงานตามเวลาจบ · <b>p(j)</b> = งานล่าสุดที่ <b>จบ ≤ เริ่มของ j</b> (0 ถ้าไม่มี)</p>
+<div class="box">F[0]=0 · F[j] = max( F[j−1] (ไม่รับ j) , v<sub>j</sub> + F[p(j)] (รับ j) ) · คำตอบ F[n] · ย้อน: ถ้ารับ j ไปที่ p(j) ไม่งั้น j−1</div>
+<table class="dp"><tbody><tr><th>j</th><th>0</th><th>1 A[0,2]3</th><th>2 B[1,3]4</th><th>3 C[2,4]4</th></tr><tr><th>p(j)</th><td>–</td><td>0</td><td>0</td><td>1</td></tr><tr><th>F[j]</th><td>0</td><td>3</td><td>4</td><td class="p">7</td></tr></tbody></table>
+<p>ตัวอย่างหนังสือ: <b>A,C = 7</b> คะแนน (B+... ทับ). ละโมบ "จบเร็วสุด" ใช้ไม่ได้เมื่อมีคะแนน: L(0,5)=100฿, P(0,2)=10฿, Q(2,5)=10฿ → ละโมบได้ 20 แต่ L = 100.</p>
+<p>ตัวอย่างฝึก A[0,3]5 B[1,4]6 C[3,5]5 D[4,7]8 E[5,9]3 ⇒ p = [0,0,1,2,3] · F = [0,5,6,10,14,14] ⇒ <b>B,D = 14</b></p>
+<table class="dp"><tbody><tr><th>j</th><th>0</th><th>1 A[0,3]5</th><th>2 B[1,4]6</th><th>3 C[3,5]5</th><th>4 D[4,7]8</th><th>5 E[5,9]3</th></tr><tr><th>p(j)</th><td>–</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>F[j]</th><td>0</td><td>5</td><td>6</td><td>10</td><td>14</td><td>14</td></tr></tbody></table>
+<h2>Bellman–Ford แบบ DP — น้ำหนักติดลบได้</h2>
+<div class="box">F[k][v] = ต้นทุนต่ำสุดไป v โดยใช้ ≤ k เส้น · F[0][s]=0 อื่น ∞ · F[k][v] = min( F[k−1][v] , min<sub>u→v</sub>( F[k−1][u] + w(u,v) ) ) · k = 1..V−1 · <b>O(VE)</b></div>
+<table class="dp"><tbody><tr><th></th><th>S</th><th>A</th><th>B</th></tr><tr><th>k=0</th><td>0</td><td>∞</td><td>∞</td></tr><tr><th>k=1</th><td>0</td><td>2</td><td>5</td></tr><tr><th>k=2</th><td>0</td><td>2</td><td>1</td></tr></tbody></table></div></div>
+<div class="page"><div class="col" contenteditable="true"><p>S→A 2, S→B 5, A→B −1: B = <b>1</b> (S→A→B) ไม่ใช่ 5. <b>วงจรลบ:</b> ถ้าแถว V ยังลดกว่าแถว V−1 ⇒ มีวงจรน้ำหนักลบ ไม่มีคำตอบต่ำสุด. Dijkstra ใช้ไม่ได้เมื่อมีน้ำหนักติดลบ.</p>
+<p>ตัวอย่างฝึก S→A 4, S→B 5, B→A −2, A→C 3, B→C 6: <b>C = 6</b> ผ่าน S→B→A→C (5−2+3); แถว 4 = แถว 3 ⇒ ไม่มีวงจรลบ</p>
+<table class="dp"><tbody><tr><th></th><th>S</th><th>A</th><th>B</th><th>C</th></tr><tr><th>k=0</th><td>0</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><th>k=1</th><td>0</td><td>4</td><td>5</td><td>∞</td></tr><tr><th>k=2</th><td>0</td><td>3</td><td>5</td><td>7</td></tr><tr><th>k=3</th><td>0</td><td>3</td><td>5</td><td>6</td></tr></tbody></table>
+<h2>เขียนคำตอบข้อ DP ให้เต็มคะแนน</h2>
+<ol><li>ประกาศ F: "F[i][w] = …" (1 ช่องตอบอะไร) พร้อมหน่วย</li><li>สมการ + กรณีฐาน</li><li>ลำดับเติม และ <b>อ่านคำตอบที่ช่องไหน</b></li><li>เติมตาราง (โชว์ทุกช่อง) · เขียนว่าช่องหนึ่งมาจากช่องไหน</li><li>ย้อนรอย → บอก <b>ชุดที่เลือก</b> (ไม่ใช่แค่ตัวเลข)</li><li>ต้นทุน Θ(…) และบอกว่า n, W, T คืออะไร</li><li>สรุปกลับสถานการณ์ + หน่วย (เช่น "ใช้ 2 เหรียญ", "ราคา 4 บาท")</li></ol>
+<h2>ต้นทุน และ ละโมบ vs DP</h2>
+<table><tbody><tr><th>ปัญหา</th><th>เวลา</th><th>ละโมบใช้ได้ไหม</th></tr>
+<tr><td>Knapsack 0/1</td><td>Θ(nW)</td><td>ไม่ (ค่า/หนัก พลาด) · แบ่งชิ้นได้ → ละโมบได้</td></tr>
+<tr><td>ทอนเหรียญ</td><td>Θ(Tk)</td><td>ไม่ ({1,3,4} ยอด 6)</td></tr>
+<tr><td>LCS / Edit</td><td>Θ(mn)</td><td>ไม่</td></tr>
+<tr><td>Grid</td><td>Θ(rc)</td><td>ไม่ (เลือกขวา/ลง เฉพาะหน้า พลาด)</td></tr>
+<tr><td>งานช่วงเวลา ไม่มีคะแนน</td><td>O(n log n)</td><td><b>ได้</b> (จบเร็วสุด)</td></tr>
+<tr><td>งานมีคะแนน</td><td>O(n log n) เรียง + O(n)</td><td>ไม่ → DP + p(j)</td></tr>
+<tr><td>Bellman–Ford</td><td>O(VE)</td><td>—</td></tr></tbody></table>
+<h1>ส่วน 5 · Dijkstra — ไล่รหัสเทียม RAM (ต้องทำได้)</h1>
+<div class="box">เส้นทางต้นทุนต่ำสุดจาก s ไปทุกจุด · <b>น้ำหนัก ≥ 0 เท่านั้น</b> · วนเลือกจุดที่ยังไม่ done ที่ d ต่ำสุดมา "ยืนยัน" แล้ว <b>ผ่อน (relax)</b> เพื่อนบ้าน</div>
+<pre>DIJKSTRA-MATRIX(W, n, s)
+ 1) for i ← 1 to n
+ 2)     d[i] ← ∞ ; parent[i] ← NIL ; done[i] ← 0
+ 3) d[s] ← 0 ; count ← 1
+ 4) while count ≤ n
+ 5)     best ← ∞ ; u ← NIL
+ 6)     for i ← 1 to n
+ 7)         if done[i] = 0 and d[i] &lt; best then
+ 8)             best ← d[i] ; u ← i
+ 9)     if u = NIL then return d, parent
+10)     done[u] ← 1
+11)     for v ← 1 to n
+12)         if W[u][v] &lt; ∞ and done[v] = 0 then
+13)             new ← d[u] + W[u][v]
+14)             if new &lt; d[v] then
+15)                 d[v] ← new ; parent[v] ← u
+16)     count ← count + 1
+17) return d, parent</pre>
+<p>1–3 เริ่มต้น · 5–8 หา u (d ต่ำสุดที่ยังไม่ done) · 9 ไม่มีจุดต่อ → หยุด · 10 ยืนยัน · 11–15 ผ่อนเพื่อนบ้าน · ตัวนับ count ทำให้ <b>หยุดแน่</b></p>
+<div class="g2"><svg viewBox="0 0 156 88" width="148.2" height="83.6"><defs><marker id="m156" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#333"></path></marker></defs><line x1="24.2" y1="40.3" x2="68.0" y2="20.5" stroke="#333" stroke-width="1" marker-end="url(#m156)"></line><text x="48.6" y="38.4" font-size="7.5" text-anchor="middle">4</text><line x1="24.2" y1="47.7" x2="68.0" y2="67.5" stroke="#333" stroke-width="1" marker-end="url(#m156)"></line><text x="43.6" y="65.6" font-size="7.5" text-anchor="middle">1</text><line x1="78.0" y1="63.0" x2="78.0" y2="27.0" stroke="#333" stroke-width="1" marker-end="url(#m156)"></line><text x="84.0" y="47.5" font-size="7.5" text-anchor="middle">2</text><line x1="86.2" y1="19.7" x2="130.0" y2="39.5" stroke="#333" stroke-width="1" marker-end="url(#m156)"></line><text x="105.6" y="37.6" font-size="7.5" text-anchor="middle">1</text><line x1="86.2" y1="68.3" x2="130.0" y2="48.5" stroke="#333" stroke-width="1" marker-end="url(#m156)"></line><text x="110.6" y="66.4" font-size="7.5" text-anchor="middle">5</text><circle cx="16" cy="44" r="9" fill="#fff" stroke="#000"></circle><text x="16" y="47" font-size="8" font-weight="700" text-anchor="middle">A</text><circle cx="78" cy="16" r="9" fill="#fff" stroke="#000"></circle><text x="78" y="19" font-size="8" font-weight="700" text-anchor="middle">B</text><circle cx="78" cy="72" r="9" fill="#fff" stroke="#000"></circle><text x="78" y="75" font-size="8" font-weight="700" text-anchor="middle">C</text><circle cx="140" cy="44" r="9" fill="#fff" stroke="#000"></circle><text x="140" y="47" font-size="8" font-weight="700" text-anchor="middle">D</text></svg><div><table class="dp"><tbody><tr><th>รอบ</th><th>ยืนยัน</th><th>dA</th><th>dB</th><th>dC</th><th>dD</th><th>parent B,C,D</th></tr><tr><td>0</td><td>–</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>–,–,–</td></tr><tr><td>1</td><td>A</td><td>0</td><td>4</td><td>1</td><td>∞</td><td>A,A,–</td></tr><tr><td>2</td><td>C</td><td>0</td><td>3</td><td>1</td><td>6</td><td>C,A,C</td></tr><tr><td>3</td><td>B</td><td>0</td><td>3</td><td>1</td><td>4</td><td>C,A,B</td></tr><tr><td>4</td><td>D</td><td>0</td><td>3</td><td>1</td><td>4</td><td>C,A,B</td></tr></tbody></table></div></div>
+<p>ตัวอย่างหนังสือ น.30: ย้อนด้วย parent จาก D: D←B←C←A ⇒ <b>A→C→B→D ต้นทุน 4</b> (ไม่ใช่ A→B→D = 5)</p>
+<p><b>ต้นทุน Θ(V²)</b> (วน n รอบ × หา min Θ(n) + ผ่อน Θ(n)) · รายการประชิด + ฮีป O((V+E) log V)</p>
+<div class="box"><b>น้ำหนักติดลบทำให้พัง:</b> A→B 2, A→C 5, C→B −4: Dijkstra ยืนยัน B=2 (parent A) ก่อนแล้วไม่กลับมาแก้ → ผิด; ที่จริง A→C→B = 1 ⇒ ใช้ <b>Bellman–Ford</b></div></div><div class="col" contenteditable="true"><p><b>invariant (ถ้าถามความถูกต้อง):</b> "ทุกจุดที่ done[u]=1 มี d[u] = ต้นทุนต่ำสุดจริงจาก s ถึง u". ต่อเนื่อง: u มี d ต่ำสุดในกลุ่มที่ยังไม่ยืนยัน ทางอื่นไป u ต้องออกจากกลุ่มยืนยันผ่านจุด x ที่ d[x] ≥ d[u] แล้วบวกน้ำหนัก ≥ 0 จึง <b>ไม่ถูกกว่า</b> d[u].</p>
+<p><b>ตัวอย่างน้ำท่วม (cheat sheet อาจารย์)</b> A→B 4, B→D 6, D→F 3, F→G 4, A→C 2, C→E 3, E→F 2 ⇒ ย้อน parent ได้ <b>A→C→E→F→G = 11</b></p>
+<table class="dp"><tbody><tr><th>รอบ</th><th>ยืนยัน</th><th>dA</th><th>dB</th><th>dC</th><th>dD</th><th>dE</th><th>dF</th><th>dG</th></tr><tr><td>0</td><td>–</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>1</td><td>A</td><td>0</td><td>4</td><td>2</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>2</td><td>C</td><td>0</td><td>4</td><td>2</td><td>∞</td><td>5</td><td>∞</td><td>∞</td></tr><tr><td>3</td><td>B</td><td>0</td><td>4</td><td>2</td><td>10</td><td>5</td><td>∞</td><td>∞</td></tr><tr><td>4</td><td>E</td><td>0</td><td>4</td><td>2</td><td>10</td><td>5</td><td>7</td><td>∞</td></tr><tr><td>5</td><td>F</td><td>0</td><td>4</td><td>2</td><td>10</td><td>5</td><td>7</td><td>11</td></tr><tr><td>6</td><td>D</td><td>0</td><td>4</td><td>2</td><td>10</td><td>5</td><td>7</td><td>11</td></tr><tr><td>7</td><td>G</td><td>0</td><td>4</td><td>2</td><td>10</td><td>5</td><td>7</td><td>11</td></tr></tbody></table>
+<p><b>ชุดฝึก 6 จุด</b> (A→B 7, A→C 9, A→F 14, B→C 10, B→D 15, C→D 11, C→F 2, D→E 6, F→E 9) ⇒ <b>A→C→F→E = 20</b></p>
+<table class="dp"><tbody><tr><th>รอบ</th><th>ยืนยัน</th><th>dA</th><th>dB</th><th>dC</th><th>dD</th><th>dE</th><th>dF</th></tr><tr><td>0</td><td>–</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>1</td><td>A</td><td>0</td><td>7</td><td>9</td><td>∞</td><td>∞</td><td>14</td></tr><tr><td>2</td><td>B</td><td>0</td><td>7</td><td>9</td><td>22</td><td>∞</td><td>14</td></tr><tr><td>3</td><td>C</td><td>0</td><td>7</td><td>9</td><td>20</td><td>∞</td><td>11</td></tr><tr><td>4</td><td>F</td><td>0</td><td>7</td><td>9</td><td>20</td><td>20</td><td>11</td></tr><tr><td>5</td><td>D</td><td>0</td><td>7</td><td>9</td><td>20</td><td>20</td><td>11</td></tr><tr><td>6</td><td>E</td><td>0</td><td>7</td><td>9</td><td>20</td><td>20</td><td>11</td></tr></tbody></table>
+<p><b>BFS (เส้นน้อยสุด) / DFS:</b> BFS ใช้คิว Q[head] เก็บ d = จำนวนเส้น, parent ⇒ Θ(V+E) · DFS ใช้สแต็ก S[top] ลงลึกก่อน. BFS = จำนวนเส้นน้อยสุด · Dijkstra = น้ำหนักรวมไม่ติดลบต่ำสุด · <b>แบบเมทริกซ์ของอาจารย์:</b> ตั้ง state[s] = พบแล้ว, ใส่ s ลงคิว/สแต็ก → วนจนว่าง: นำ u ออก, <b>วน v จาก n ลง 1</b> (DFS) ถ้า A[u][v]=1 และ v ยังไม่พบ ⇒ ตั้ง parent[v] = u <b>ครั้งเดียว</b>, state[v] = พบแล้ว, ใส่ v · เสร็จ u ⇒ u เยือนแล้ว · DFS-MATRIX นับ RAM ได้ T(n) = 6n² + 10n + 3 = <b>Θ(n²)</b></p>
+<pre>d[1..n] ← ∞ ; d[s] ← 0 ; Q[1] ← s ; head ← 1 ; tail ← 1
+while head ≤ tail
+  u ← Q[head] ; head ← head + 1
+  for each v in adj[u]: if d[v] = ∞ then
+    d[v] ← d[u] + 1 ; parent[v] ← u ; tail ← tail + 1 ; Q[tail] ← v</pre>
+<p><b>วิธีตอบข้อ 5 (สื่อสารผล):</b> ① ผลเป็นภาษาสถานการณ์ เช่น "เส้นทางน้ำท่วมที่ใช้เวลาน้อยสุดคือ A→C→E→F→G ใช้ 11 นาที" ② ตาราง d / parent / done ทีละรอบ ③ เงื่อนไข (ไม่ติดลบ) + ต้นทุน Θ(V²) ④ ถ้าเงื่อนไขเปลี่ยน (ติดลบ) ต้องเปลี่ยนวิธี</p>
+<h1>ส่วน 5 · A* (f = g + h) · การค้นหาในปริภูมิสถานะ</h1>
+<div class="box"><b>g</b> = ต้นทุนจริงจาก s ถึงจุดนี้ · <b>h</b> = ค่าประมาณจากจุดนี้ถึงเป้า · <b>f = g + h</b> · หยิบจุดที่ยังไม่ done ที่ f ต่ำสุด · <b>ถึงเป้าเมื่อ "หยิบ t ออกมา"</b> ไม่ใช่ตอนเห็นครั้งแรก</div>
+<pre>ASTAR(W, h, n, s, t)
+ 1) for i ← 1 to n : g[i] ← ∞ ; f[i] ← ∞ ; parent[i] ← NIL ; done[i] ← 0
+ 6) g[s] ← 0 ; f[s] ← h[s]
+ 8) repeat
+ 9)   best ← ∞ ; u ← NIL
+10)   for i ← 1 to n : if done[i] = 0 and f[i] &lt; best then best ← f[i] ; u ← i
+13)   if u = NIL then return NO-PATH
+14)   if u = t then return g, parent
+15)   done[u] ← 1
+16)   for v ← 1 to n
+17)     if W[u][v] &lt; ∞ and done[v] = 0 then
+18)       new ← g[u] + W[u][v]
+19)       if new &lt; g[v] then g[v] ← new ; f[v] ← g[v] + h[v] ; parent[v] ← u
+23) until false        // Θ(V²) แบบ matrix</pre>
+<table><tbody><tr><th>เงื่อนไขของ h</th><th>ความหมาย</th></tr>
+<tr><td><b>admissible</b> 0 ≤ h(n) ≤ h*(n)</td><td>ไม่ประมาณเกินจริง ⇒ คำตอบที่ได้ <b>ดีที่สุด</b></td></tr>
+<tr><td><b>consistent</b> h(u) ≤ c(u,v) + h(v)</td><td>ไม่ต้องเปิดจุดซ้ำ (consistent ⇒ admissible)</td></tr>
+<tr><td>h = 0 ทุกจุด</td><td>กลายเป็น Dijkstra</td></tr></tbody></table></div></div>
+<div class="page"><div class="col" contenteditable="true"><div class="g2"><svg viewBox="0 0 172 84" width="163.4" height="79.8"><defs><marker id="m172" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#333"></path></marker></defs><line x1="23.7" y1="35.3" x2="52.6" y2="17.7" stroke="#333" stroke-width="1" marker-end="url(#m172)"></line><text x="41.3" y="34.1" font-size="7.5" text-anchor="middle">2</text><line x1="24.1" y1="43.9" x2="52.1" y2="57.3" stroke="#333" stroke-width="1" marker-end="url(#m172)"></line><text x="35.5" y="58.5" font-size="7.5" text-anchor="middle">1</text><line x1="70.6" y1="14.6" x2="143.5" y2="36.8" stroke="#333" stroke-width="1" marker-end="url(#m172)"></line><text x="105.3" y="33.9" font-size="7.5" text-anchor="middle">4</text><line x1="71.0" y1="62.0" x2="97.0" y2="62.0" stroke="#333" stroke-width="1" marker-end="url(#m172)"></line><text x="84.0" y="70.5" font-size="7.5" text-anchor="middle">2</text><line x1="116.1" y1="58.1" x2="144.1" y2="44.7" stroke="#333" stroke-width="1" marker-end="url(#m172)"></line><text x="132.7" y="59.3" font-size="7.5" text-anchor="middle">2</text><circle cx="16" cy="40" r="9" fill="#fff" stroke="#000"></circle><text x="16" y="43" font-size="8" font-weight="700" text-anchor="middle">S</text><text x="16" y="59" font-size="6.5" fill="#555" text-anchor="middle">h0</text><circle cx="62" cy="12" r="9" fill="#fff" stroke="#000"></circle><text x="62" y="15" font-size="8" font-weight="700" text-anchor="middle">A</text><text x="62" y="31" font-size="6.5" fill="#555" text-anchor="middle">h3</text><circle cx="62" cy="62" r="9" fill="#fff" stroke="#000"></circle><text x="62" y="65" font-size="8" font-weight="700" text-anchor="middle">B</text><text x="62" y="81" font-size="6.5" fill="#555" text-anchor="middle">h3</text><circle cx="108" cy="62" r="9" fill="#fff" stroke="#000"></circle><text x="108" y="65" font-size="8" font-weight="700" text-anchor="middle">C</text><text x="108" y="81" font-size="6.5" fill="#555" text-anchor="middle">h1</text><circle cx="154" cy="40" r="9" fill="#fff" stroke="#000"></circle><text x="154" y="43" font-size="8" font-weight="700" text-anchor="middle">G</text><text x="154" y="59" font-size="6.5" fill="#555" text-anchor="middle">h0</text></svg><div><table class="dp"><tbody><tr><th>หยิบ</th><th>f=g+h</th><th>ผล</th></tr><tr><td>S</td><td>0</td><td>A g2 f5; B g1 f4</td></tr><tr><td>B</td><td>4</td><td>C g3 f4</td></tr><tr><td>C</td><td>4</td><td>G g5 f5</td></tr><tr><td>A</td><td>5 (เท่ากัน A/G → ดัชนีต่ำก่อน)</td><td>ไม่มีอะไรดีขึ้น</td></tr><tr><td><b>G</b></td><td>5</td><td>ถึงเป้า → S–B–C–G = 5</td></tr></tbody></table></div></div>
+<p>ตัวอย่างหนังสือ น.35: คำตอบ <b>S–B–C–G ต้นทุน 5</b> (A กับ G f เท่ากัน = 5 → เลือกดัชนีต่ำก่อน, A ไม่ทำให้ G ดีขึ้น)</p>
+<p><b>ฝึก: S→A 1, A→G 4, S→B 2, B→G 5</b> (ทางจริง S–A–G = 5, S–B–G = 7 · h*(A)=4, h*(B)=5)</p>
+<div class="g2"><div><b>ชุด 1 h(S)=0 h(A)=4 h(B)=3 h(G)=0 (ใช้ได้: ไม่เกิน h*)</b><table class="dp"><tbody><tr><th>หยิบ</th><th>f</th><th>เพิ่ม/ปรับ (g,f)</th></tr><tr><td>S</td><td>0</td><td>A(g1,f5) B(g2,f5)</td></tr><tr><td>A</td><td>5</td><td>G(g5,f5)</td></tr><tr><td>B</td><td>5</td><td>–</td></tr><tr><td>G</td><td>5</td><td><b>ถึงเป้า S–A–G = 5</b></td></tr></tbody></table></div><div><b>ชุด 2 h(A)=8 (เกิน h*=4 ⇒ ผิด)</b><table class="dp"><tbody><tr><th>หยิบ</th><th>f</th><th>เพิ่ม/ปรับ (g,f)</th></tr><tr><td>S</td><td>0</td><td>A(g1,f9) B(g2,f5)</td></tr><tr><td>B</td><td>5</td><td>G(g7,f7)</td></tr><tr><td>G</td><td>7</td><td><b>ถึงเป้า S–B–G = 7</b></td></tr></tbody></table></div></div>
+<div class="box"><b>h ประมาณเกิน ⇒ ผิด:</b> ชุด 2: f(A)=1+8=9 ถูกข้าม หยิบ B ก่อน ได้ S–B–G = <b>7</b> ทั้งที่ S–A–G = <b>5</b>. ชุด 1: f(A)=f(B)=5 เท่ากัน → ดัชนีต่ำก่อน (A) ⇒ S–A–G = 5 ✓ · ตรวจ consistent: h(A)=4 ≤ c(A,G)+h(G)=4 ✓, h(B)=3 ≤ 5 ✓</div>
+<p><b>A* ถูกเพราะ:</b> เมื่อหยิบ t ได้ f(t) = g(t) และจุดอื่นที่รอมี f ≥ g(t); h ไม่เกินจริง ⇒ ทางผ่านจุดเหล่านั้นไม่ถูกกว่า g(t)</p>
+<h2>ค้นในปริภูมิสถานะ — ออกแบบ 6 ช่อง (หนังสือ น.34)</h2>
+<p>① สถานะ (ภาพถ่ายสถานการณ์) ② ตัวเลือก + ต้นทุน ③ ตรวจเป้า ④ ตรวจใช้ไม่ได้ (ตัดกิ่ง) ⑤ ที่เก็บรอสำรวจ ⑥ เก็บที่พบแล้ว (กันซ้ำ)</p>
+<table><tbody><tr><th>วิธี</th><th>ที่เก็บ</th><th>พบแน่?</th><th>ดีสุด?</th></tr>
+<tr><td>BFS</td><td>คิว</td><td>แน่</td><td>ใช่ เมื่อทุกก้าวต้นทุนเท่ากัน · Θ(V+E)</td></tr>
+<tr><td>DFS</td><td>สแต็ก</td><td>ไม่แน่ (ลงลึกไม่จบ ถ้าไม่ตรวจซ้ำ)</td><td>ไม่เสมอ · ใช้ความจำน้อย</td></tr>
+<tr><td>UCS/Dijkstra</td><td>คิว g ต่ำสุด</td><td>แน่</td><td>ใช่ เมื่อไม่ติดลบ</td></tr>
+<tr><td>A*</td><td>คิว f=g+h</td><td>แน่</td><td>ใช่ เมื่อ h admissible</td></tr></tbody></table>
+<p>แต่ละสถานะ b ทางเลือก คำตอบลึก d ขั้น ⇒ O(b<sup>d</sup>) สถานะ. <b>Backtracking + ตัดกิ่ง:</b> ผลรวมเซตย่อย [8,6,5,3] เป้า 11: เลือก 8,6 → 14 เกิน ตัด; 8,5 → 13 ตัด; 8,3 → 11 <b>พบ {8,3}</b> (ตัดได้เพราะทุกจำนวนเป็นบวก).</p>
+<h1>ส่วน 5 · Loop invariant · ตรวจคำตอบ · การอบอ่อน</h1>
+<div class="box"><b>Loop invariant</b> = ประโยคที่ <b>จริงก่อนเข้ารอบ</b> ทุกรอบของลูป (เขียนเป็นประโยคเกี่ยวกับตัวแปร) · เขียน precondition (ข้อมูลเข้า) และ postcondition (ผลที่ต้องได้) ก่อน · ทดสอบหลายตัวอย่าง ≠ พิสูจน์</div>
+<ol><li><b>เริ่ม (Init)</b>: จริงก่อนรอบแรก</li><li><b>ต่อเนื่อง (Maintenance)</b>: จริงก่อนรอบ + ทำรอบนั้น ⇒ จริงก่อนรอบถัดไป</li><li><b>จบ (Termination)</b>: ออกลูป (เงื่อนไขลูปเท็จ) + invariant ⇒ postcondition · และต้อง <b>หยุด</b> (ตัวนับที่ลด/เพิ่มจนเงื่อนไขเท็จ เช่น n−i+1)</li></ol>
+<pre>i := 1                      // ค้นทีละคน: คืนตำแหน่งแรกที่ A[i]=x ไม่พบ 0
+While i ≤ n:
+    If A[i] = x: Return i
+    i := i + 1
+Return 0</pre>
+<p><b>Invariant:</b> "ทุกตำแหน่งก่อน i ถูกตรวจแล้วและไม่เท่ากับ x". เริ่ม: i=1 ยังไม่มีตำแหน่งก่อนหน้า (จริงโดยปริยาย) · ต่อเนื่อง: A[i]≠x แล้ว i+1 ยังจริง · จบ: พบที่ i ⇒ ก่อนหน้าไม่ใช่ x ⇒ ตำแหน่งแรก; ออกเพราะ i=n+1 ⇒ ไม่มี x ⇒ 0 · หยุด: n−i+1 ลดทีละ 1</p></div><div class="col" contenteditable="true"><p><b>หาค่ามากสุด</b> best:=A[1]; for i←2..n: if A[i]&gt;best then best:=A[i] · Invariant "best = มากสุดของ A[1..i−1]" (n≥1). <b>บั๊ก</b> best:=0 กับ A=[−7,−2,−9] ได้ 0 (จริง −2): ผิดที่สมมติฐานเริ่มต้น (invariant ไม่จริงตอนเริ่ม)</p>
+<table><tbody><tr><th>อัลกอริทึม</th><th>Invariant</th></tr>
+<tr><td>รวมค่า s+=A[i]</td><td>s = ผลรวม A[1..i−1]</td></tr>
+<tr><td>นับ</td><td>count = จำนวนตัวใน A[1..i−1] ที่ตรงเงื่อนไข</td></tr>
+<tr><td>แบ่งครึ่ง</td><td>ถ้า x อยู่ใน A แล้ว x อยู่ใน A[lo..hi]</td></tr>
+<tr><td>เรียงแทรก</td><td>A[1..i−1] เรียงแล้ว (สมาชิกเดิม)</td></tr>
+<tr><td>Dijkstra</td><td>done[u]=1 ⇒ d[u] = ต้นทุนต่ำสุดจริง</td></tr>
+<tr><td>BFS</td><td>จุดที่ออกจากคิวมี d = จำนวนเส้นน้อยสุดจริง; คิวเรียง d ไม่ลด</td></tr>
+<tr><td>ละโมบเลือกงาน</td><td>มีคำตอบดีสุดที่ขึ้นต้นด้วย Chosen[1..k]; lastFinish = เวลาจบงานล่าสุดที่รับ</td></tr></tbody></table>
+<h2>ตรวจคำตอบ ≠ หาคำตอบ · P / NP แบบย่อ</h2>
+<p>Vertex Cover (จุดคลุม): ตัวตรวจรับหลักฐาน S แล้วตรวจ ① |S| ≤ k ② ทุกเส้นมีปลายอย่างน้อยหนึ่งด้านใน S ⇒ <b>O(n+m)</b>. ปฏิเสธ S หนึ่งชุด ≠ โจทย์ไม่มีคำตอบ. <b>P</b> = ตัดสินใจเวลาพหุนาม · <b>NP</b> = มีหลักฐานที่ตรวจเวลาพหุนาม ("nondeterministic" ไม่ใช่สุ่มเดา) · P ⊆ NP · NP-complete = กลุ่มที่ยากที่สุดใน NP (ตรวจเร็ว ≠ แก้เร็ว) · <b>การลดรูปอาจารย์แจ้งว่าไม่ออกสอบ</b> · ทางออกเมื่อยาก: n เล็กลองทุกทาง · โครงสร้างพิเศษ · พารามิเตอร์ k เล็ก · ประมาณ (2-approx: เลือกเส้นไม่มีปลายร่วม q เส้น ใส่ปลายทั้งสอง ⇒ 2q ≤ 2C*) · สุ่ม · ค้นข้างเคียง · <b>การอบอ่อน</b></p>
+<h2>การอบอ่อน (simulated annealing) — อาจารย์ให้ไปดู</h2>
+<p>เริ่มจากคำตอบหนึ่ง → สุ่ม<b>เพื่อนบ้าน</b> → Δ = ต้นทุนใหม่ − ต้นทุนเดิม · Δ ≤ 0 (ดีขึ้น) <b>รับเสมอ</b> · Δ &gt; 0 (แย่ลง) รับด้วยความน่าจะเป็น <b>Pr = exp(−Δ/T)</b> · แล้วลด T (เช่น T ← 0.9·T) จนถึงเงื่อนไขหยุด · <b>Δ = 3: T = 10 → 0.74 · T = 0.5 → 0.0025</b> · T สูง = ยอมแย่ลงง่าย (สำรวจกว้าง) · T ต่ำ = เข้มงวด (ปรับละเอียด) · พารามิเตอร์: <b>สถานะ · เพื่อนบ้าน · T₀ · การลด T · เงื่อนไขหยุด · seed</b> · ได้คำตอบที่ดี แต่ <b>ไม่พิสูจน์ว่าดีที่สุด</b> และผลต่างกันตาม seed</p>
+<h2>ศัพท์สถานะ · อินพุต</h2>
+<p><b>สถานะปัญหา:</b> เริ่ม (start) · ระหว่างทาง (intermediate) · จบ (stop) · <b>สถานะจุด (BFS/DFS):</b> ยังไม่พบ (undiscovered) → พบแล้ว อยู่ในคิว/สแต็ก (discovered) → เยือนแล้ว (visited) · <b>frontier / fringe</b> = จุดที่พบแล้วแต่ยังไม่ได้เยือน · <b>อินพุตเป็นกราฟได้เลย ไม่ต้องนิยามเป็นเมทริกซ์</b> (อาจารย์แจ้ง)</p>
+<h1>ส่วน 1 · อ่านโจทย์ → ประเภทปัญหา → วิธี</h1>
+<table><tbody><tr><th>เบาะแสในโจทย์</th><th>ปัญหา → วิธี</th></tr>
+<tr><td>เรียง/ค้น/ลำดับที่ k</td><td>merge sort · แบ่งครึ่ง · แฮช · ฮีป (P)</td></tr>
+<tr><td>ไปถึงกันได้ไหม/กี่กลุ่ม</td><td>BFS (คิว) / DFS (สแต็ก) Θ(V+E)</td></tr>
+<tr><td>เส้นทางเส้นน้อยสุด</td><td>BFS</td></tr>
+<tr><td>ต้นทุนต่ำสุด ≥0 / มีติดลบ / มีตัวประมาณนำทาง</td><td>Dijkstra / Bellman–Ford (DP) / A*</td></tr>
+<tr><td>เชื่อมทุกจุดต้นทุนรวมต่ำสุด</td><td>Kruskal / Prim (ต้นไม้แผ่ทั่ว)</td></tr>
+<tr><td>งานช่วงเวลา จำนวนมากสุด / มีคะแนน</td><td>ละโมบจบเร็วสุด / DP + p(j)</td></tr>
+<tr><td>จัดของ แบ่งได้ / 0-1</td><td>ละโมบอัตราส่วน / DP Θ(nC) (NP-complete แบบตัดสินใจ)</td></tr>
+<tr><td>ทอนเหรียญ · เทียบสองคำ</td><td>DP · LCS/edit Θ(mn)</td></tr>
+<tr><td>บีบอัดสั้นสุด · หาคำในเอกสาร</td><td>ฮัฟแมน (ละโมบ+ฮีป) · KMP/แฮช/trie</td></tr>
+<tr><td>จุดคลุม ≤k · ระบายสี · subset sum · TSP</td><td>NP-complete → ค้นย้อนกลับ/ประมาณ/พารามิเตอร์ k</td></tr></tbody></table>
+<h1>ส่วน 2 · ละโมบ + ตารางจัดช่วงเวลา (จุดที่ต้องทำได้)</h1>
+<div class="box"><b>ละโมบ</b> = เลือกตัวเลือกเฉพาะหน้าที่ดีที่สุดตามกฎข้อเดียว แล้วไปต่อ ไม่ย้อน. เชื่อได้ต่อเมื่อ <b>พิสูจน์ได้</b> (ตัวอย่างที่ผ่านหลายข้อ ไม่ใช่บทพิสูจน์; ตัวอย่างที่ล้ม 1 ข้อหักล้างได้) · ต้องย้อน → ค้นย้อนกลับ · โจทย์ย่อยซ้ำ → DP</div></div></div>
+<div class="page"><div class="col" contenteditable="true"><h2>เลือกงานช่างหนึ่งคน ให้ได้จำนวนงานมากสุดโดยไม่ทับ: กฎ "จบเร็วสุดก่อน"</h2>
+<pre>Sort (Job,Start,Finish) by Finish ascending
+lastFinish ← −∞ ; k ← 0
+for i ← 1 to n
+  if Start[i] ≥ lastFinish then
+    k ← k+1 ; Chosen[k] ← Job[i] ; lastFinish ← Finish[i]
+return Chosen[1..k]     // O(n log n) เรียง + O(n) ตรวจ</pre>
+<p><b>นับ RAM (อาจารย์):</b> หลังเรียงแล้ว T(n) = <b>4k + 2</b> (k = จำนวนงานที่รับ) · รวมเรียง = c·n log n + 4n + 2 = O(n log n) · ถ้าข้อมูลเรียงมาแล้ว = <b>O(n)</b></p>
+<p><b>ตารางตรวจ (Lab 3) — ทำทีละแถวตามลำดับเวลาจบ:</b> ช่างว่างก่อน → เทียบ "เริ่ม ≥ ว่าง?" (<b>เริ่มเท่ากับจบ = ไม่ทับ</b>) → รับ/ปฏิเสธ → ช่างว่างหลัง (ปฏิเสธ = ว่างคงเดิม) · เวลาจบเท่ากัน เรียงตามลำดับในโจทย์</p>
+<table class="dp"><tbody><tr><th>งาน</th><th>เริ่ม–จบ</th><th>ว่างก่อน</th><th>เริ่ม≥ว่าง?</th><th>ผล</th><th>ว่างหลัง</th></tr><tr><td>A</td><td>1–4</td><td>−∞</td><td>1≥−∞ ✓</td><td><b>รับ</b></td><td>4</td></tr><tr><td>B</td><td>3–5</td><td>4</td><td>3&lt;4 ✗</td><td>ปฏิเสธ</td><td>4</td></tr><tr><td>C</td><td>0–6</td><td>4</td><td>0&lt;4 ✗</td><td>ปฏิเสธ</td><td>4</td></tr><tr><td>D</td><td>5–7</td><td>4</td><td>5≥4 ✓</td><td><b>รับ</b></td><td>7</td></tr><tr><td>E</td><td>3–9</td><td>7</td><td>3&lt;7 ✗</td><td>ปฏิเสธ</td><td>7</td></tr><tr><td>F</td><td>5–9</td><td>7</td><td>5&lt;7 ✗</td><td>ปฏิเสธ</td><td>7</td></tr><tr><td>G</td><td>6–10</td><td>7</td><td>6&lt;7 ✗</td><td>ปฏิเสธ</td><td>7</td></tr><tr><td>H</td><td>8–11</td><td>7</td><td>8≥7 ✓</td><td><b>รับ</b></td><td>11</td></tr></tbody></table>
+<p>ตัวอย่างหนังสือ น.44 (A–H): <b>A, D, H = 3 งาน</b> · ชุดฝึก P(0,2) Q(1,4) R(2,5) S(4,6) T(5,7) U(6,8) ⇒ <b>P, R, T</b></p>
+<h2>กฎที่ "ดูดี" แต่ผิด — ตัวอย่างหักล้าง (ต้องจำ)</h2>
+<table><tbody><tr><th>กฎ</th><th>ข้อมูล</th><th>กฎได้</th><th>ดีสุด</th></tr>
+<tr><td>สั้นสุดก่อน</td><td>X(0,3) Y(2,4) Z(3,6)</td><td>Y = 1</td><td>X,Z = 2</td></tr>
+<tr><td>เริ่มเร็วสุดก่อน</td><td>L(0,10) P(1,2) Q(2,3) R(3,4)</td><td>L = 1</td><td>P,Q,R = 3</td></tr>
+<tr><td>จบเร็วสุด แต่มีรายได้</td><td>L(0,5)=100฿ P(0,2)=10฿ Q(2,5)=10฿</td><td>P,Q = 20฿</td><td>L = 100฿ → DP</td></tr>
+<tr><td>เหรียญใหญ่สุดก่อน</td><td>{1,3,4} ยอด 6</td><td>4+1+1 = 3</td><td>3+3 = 2 → DP</td></tr>
+<tr><td>0/1 ค่า/หนักสูงก่อน</td><td>W=8 P(2,3) Q(3,4) R(4,5) S(5,8)</td><td>S+P = 11</td><td>Q+S = 12 → DP</td></tr></tbody></table>
+<h2>ทำไม "จบเร็วสุด" ถูก (สับเปลี่ยน)</h2>
+<p>ให้ J = งานแรกของคำตอบดีสุดใด ๆ , g = งานที่จบเร็วสุด. g จบไม่ช้ากว่า J ⇒ งานหลัง J ก็ตามหลัง g ได้. แทน J ด้วย g: จำนวนเท่าเดิมไม่ทับ ⇒ มีคำตอบดีสุดที่ขึ้นต้นด้วย g; ซ้ำกับงานที่เริ่มหลัง g จบ. <b>เงื่อนไข:</b> ช่างหนึ่งคน · งานน้ำหนักเท่ากัน · เป้าหมาย = จำนวนงาน. (ตรวจ "ไม่ทับ" ≠ ยืนยัน "มากสุด")</p>
+<h2>เขียนคำแนะนำ (ข้อ 2.1–2.3)</h2>
+<p><b>แม่แบบ:</b> "แนะนำ ___ (กฎ) เพราะเป้าหมายคือ ___ ข้อจำกัดคือ ___ · ตัวอย่าง ___ แสดงว่ากฎ ___ ล้มเพราะ ___ · กฎที่แนะนำพิสูจน์ด้วยการสับเปลี่ยน · ต้นทุน O(___) เมื่อ n = ___ · ถ้า ___ เปลี่ยน (มีน้ำหนัก/ราคา) ต้องทบทวน → DP"</p>
+<p>ฟาร์มงบ 10 บาท (งานเลือกครั้งเดียว): งาน1 ราคา6 ลด7 · งาน2 ราคา5 ลด5.5 · งาน3 ราคา5 ลด5.5. "คะแนนต่อบาทสูงสุด" เลือกงาน1 (1.17) → เหลือ 4 บาท = 7; ลองทุกชุด งาน2+3 = 10 บาท <b>11</b> ⇒ หักล้างกฎ</p>
+<h1>ส่วน 3 · ฮัฟแมน · ส่วน 1 · ส่วน 6 (AI)</h1>
+<div class="box"><b>ฮัฟแมน</b> = รหัสบิตความยาวไม่เท่ากัน ตัวที่พบบ่อยรหัสสั้น · ถอดกลับได้ชัด (<b>prefix-free</b>: ไม่มีรหัสใดเป็นส่วนต้นของอื่น) · ความถี่ = จำนวนครั้งที่ปรากฏ (ไม่ใช่บิต)</div>
+<p><b>ทำ:</b> ① ทุกสัญลักษณ์เป็นกลุ่ม ② เลือก <b>สองกลุ่มความถี่น้อยสุด</b> รวมกัน ผลรวม = ความถี่กลุ่มใหม่ ③ ใส่กลุ่มใหม่กลับเข้าไป ทำซ้ำจนเหลือกลุ่มเดียว (ราก) ④ ติดป้าย ซ้าย=0 ขวา=1 อ่านรหัสจากรากถึงใบ · <b>กฎจับซ้ายขวา (ตรงตัวอย่างอาจารย์):</b> กลุ่มที่ความถี่มากกว่าอยู่ซ้าย (0), เท่ากันตัวเดิม/ตัวก่อนอยู่ซ้าย — เขียนกฎที่ใช้กำกับ. รหัสไม่ซ้ำกันได้ แต่ <b>จำนวนบิตรวมเท่ากันเสมอ</b></p>
+<div class="g2"><svg viewBox="0 0 150 86" width="140" height="80"><g stroke="#333" fill="none"><line x1="75" y1="12" x2="35" y2="34"></line><line x1="75" y1="12" x2="105" y2="34"></line><line x1="105" y1="34" x2="82" y2="56"></line><line x1="105" y1="34" x2="128" y2="56"></line><line x1="128" y1="56" x2="116" y2="76"></line><line x1="128" y1="56" x2="140" y2="76"></line></g><g font-size="8" font-weight="700" text-anchor="middle"><g fill="#fff" stroke="#000"><circle cx="75" cy="12" r="9"></circle><circle cx="35" cy="34" r="9"></circle><circle cx="105" cy="34" r="9"></circle><circle cx="82" cy="56" r="9"></circle><circle cx="128" cy="56" r="9"></circle><circle cx="116" cy="76" r="8"></circle><circle cx="140" cy="76" r="8"></circle></g><text x="75" y="15">9</text><text x="35" y="37">A5</text><text x="105" y="37">4</text><text x="82" y="59">B2</text><text x="128" y="59">2</text><text x="116" y="79">C1</text><text x="140" y="79">D1</text></g><g font-size="7" fill="#c00" text-anchor="middle"><text x="50" y="21">0</text><text x="96" y="21">1</text><text x="88" y="45">0</text><text x="121" y="45">1</text><text x="118" y="66">0</text><text x="134" y="66">1</text></g></svg><p style="margin:0"><b>อาจารย์: AAAAABBCD</b> A5 B2 C1 D1 · C+D=2 → B+(CD)=4 → A+(BCD)=9 ⇒ <b>A=0 B=10 C=110 D=111</b> · บิต 5·1+2·2+1·3+1·3 = <b>15</b> เทียบรหัสยาวเท่ากัน 2 บิต×9 = 18 (ประหยัด 3)</p></div></div><div class="col" contenteditable="true"><p><b>ฝึก A40 B25 C15 D12 E8:</b> 1. E(8)+D(12)=20 · 2. C(15)+DE(20)=35 · 3. B(25)+DEC(35)=60 · 4. A(40)+DECB(60)=100</p>
+<div class="g2"><table class="dp"><tbody><tr><th>สัญลักษณ์</th><th>ความถี่</th><th>รหัส</th><th>ถี่×ยาว</th></tr><tr><td>A</td><td>40</td><td><b>1</b></td><td>40×1=40</td></tr><tr><td>B</td><td>25</td><td><b>01</b></td><td>25×2=50</td></tr><tr><td>C</td><td>15</td><td><b>001</b></td><td>15×3=45</td></tr><tr><td>D</td><td>12</td><td><b>0000</b></td><td>12×4=48</td></tr><tr><td>E</td><td>8</td><td><b>0001</b></td><td>8×4=32</td></tr><tr><th colspan="3">รวม (100 ตัว)</th><th>215 บิต</th></tr></tbody></table><p style="margin:0">เทียบยาวเท่ากัน ⌈log₂5⌉=3 บิต × 100 = <b>300</b> ⇒ ประหยัด 85 (28.3%). ถอดรหัส: อ่านบิตจากซ้ายจนตรงรหัสหนึ่ง ตัดทิ้ง แล้วเริ่มใหม่</p></div>
+<p><b>ผิดบ่อย:</b> ลืมใส่ผลรวมกลับเข้าไป · คิดบิตจากความยาวรหัสอย่างเดียว (ต้อง × ความถี่) · รหัสเป็นส่วนต้นของกัน · ลืมจำนวนอักษรรวม · เวลา O(m log m). <b>ถูกเพราะ</b> สองตัวที่พบน้อยสุดวางเป็นใบคู่ลึกสุดได้โดยไม่เพิ่มบิต (สับเปลี่ยน)</p>
+<h1>ส่วน 1 · RAM · Big-O · 3E</h1>
+<p><b>RAM (วิธีนับที่อาจารย์ใช้ใน DFS/BFS-MATRIX):</b> การกำหนดค่า (←) = 1 ขั้น · + − = 1 ขั้น · การเทียบในหัวลูป/if ไม่นับ · ถ้าโจทย์กำหนดวิธีนับ ให้ทำตามโจทย์ · T(n) = นับคำสั่งตาม n · O = ขอบบน Ω = ขอบล่าง Θ = แน่น · 1&lt;log n&lt;n&lt;n log n&lt;n²&lt;n³&lt;2<sup>n</sup>&lt;n! · <b>บอกเสมอว่า n คืออะไร</b> · Θ(V+E) รายการประชิด / Θ(V²) matrix · matrix ถามเส้น u→v O(1) แต่กิน Θ(V²)</p>
+<p><b>3E:</b> <b>Efficacy</b> ได้ผลตามทฤษฎี (ถูก/ดีสุดแน่ไหม พิสูจน์ได้ไหม) · <b>Effectiveness</b> ได้ผลจริง (ข้อจำกัดโลกจริงที่แบบจำลองไม่คิด) · <b>Efficiency</b> คุ้มค่า (เวลา/ที่/เงิน เทียบวิธีอื่น) · ตอบ: เสนอวิธี → 3E ของแต่ละวิธี → "ในสถานการณ์นี้แนะนำ ___ เพราะ ___ แต่ถ้า ___ เปลี่ยน ทบทวน"</p>
+<h1>ส่วน 6 · ใช้ AI ในการเรียน (CLO5) — ตอบตามนโยบาย</h1>
+<p><b>ทำได้:</b> ขอคำใบ้ · ให้อธิบายทางเลือก · ช่วยแก้ข้อผิดพลาด · สร้างแบบฝึกเพิ่ม. <b>ทำไม่ได้:</b> ส่งข้อความ/โค้ด/คำอธิบายจาก AI แทนความคิดตนเอง. <b>ต้องประกาศ</b>ทุกชิ้นที่ใช้ AI (ใช้ทำอะไร) และ <b>อธิบายเองได้</b> (ลำดับความคิด · pseudocode · การทดสอบ · ข้อจำกัด). ในห้องสอบห้ามใช้ AI</p>
+<p><b>ตรวจก่อนเชื่อ:</b> ไล่ตัวอย่างเล็กด้วยมือ (เช่น {1,3,4} ยอด 6) · กรณีขอบเขต/ตัวอย่างหักล้าง (ว่าง ซ้ำ ไม่พบ ติดลบ) — "ผ่านหลายตัวอย่างไม่ใช่การพิสูจน์" · ตรวจเงื่อนไขวิธี (Dijkstra ≥0, A* h ไม่เกิน) · กรณีฐาน/ดัชนี (DP) · Big-O · เทียบวิธีอื่น · เขียนอธิบายด้วยคำตนเอง. <b>4 คำถามก่อนส่ง (สไลด์ น.97):</b> แก้โจทย์อะไร (input/output/constraints) · ทำไมถูก (ทุกกรณี + หยุด) · ต้นทุนโตอย่างไร · ถ้าดีสุดหาไม่ทัน มีทางเลือก/ขอบเขตคุณภาพไหม</p>
+<p><b>แม่แบบตอบ ก:</b> ① สิ่งที่ทำได้/ไม่ได้ตามนโยบาย ② ความเสี่ยงจริงในสถานการณ์ (ตัวอย่างหักล้าง/เงื่อนไขที่พลาด) ③ ขั้นตอนตรวจก่อนเชื่อ. <b>ข:</b> ① ประกาศ: ใช้ AI ทำอะไร ② ที่ฉันตรวจเองและผล ③ ที่ฉันแก้/เรียนรู้ ④ ข้อจำกัดที่เหลือ ⑤ อธิบายเองได้. <i>"ฉันใช้ AI เพื่อ ___ ฉันเขียนสมการ/ตารางเอง ตรวจโดย ___ พบ ___ จึงแก้ ___ ข้อจำกัด ___"</i></p></div></div>
+</div>
+<script>
+const KEY='dti232-final-a4-v2p';
+const cols=[...document.querySelectorAll('.col')];
+function sizes(){return cols.map(c=>parseFloat(c.style.fontSize)||parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')))}
+function check(){let bad=0;cols.forEach(c=>{const o=c.scrollHeight>c.clientHeight+1;c.classList.toggle('over',o);if(o)bad++});
+  document.getElementById('st').innerHTML=(bad?'<span class="warn">มี '+bad+' คอลัมน์ล้นหน้า (ขีดแดงด้านล่าง) — กด "ปรับให้เต็มพอดีหน้า" หรือตัดข้อความ</span> ':'พอดีหน้า ✔ ')+'ตัวอักษร: '+sizes().map(s=>s.toFixed(1)).join(' / ')+' pt';return bad}
+function keepFs(){try{localStorage.setItem(KEY+'-fs',JSON.stringify(sizes()))}catch(e){}}
+function fs(d){cols.forEach((c,i)=>c.style.fontSize=(sizes()[i]+d).toFixed(2)+'pt');keepFs();check()}
+function fitOne(c){let lo=4.5,hi=12;for(let i=0;i<18;i++){const m=(lo+hi)/2;c.style.fontSize=m+'pt';if(c.scrollHeight>c.clientHeight+1)hi=m;else lo=m}c.style.fontSize=(Math.floor(lo*20)/20)+'pt'}
+function autofit(){cols.forEach(fitOne);keepFs();check()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cols.map(c=>c.innerHTML)))}catch(e){}check()}
+function resetEdits(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-fs')}catch(e){}location.reload()}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.length===cols.length)cols.forEach((c,i)=>c.innerHTML=s[i]);const f=JSON.parse(localStorage.getItem(KEY+'-fs')||'null');if(Array.isArray(f))cols.forEach((c,i)=>{if(f[i])c.style.fontSize=f[i]+'pt'})}catch(e){}
+cols.forEach(c=>c.addEventListener('input',save));
+document.fonts.ready.then(()=>{let saved=null;try{saved=localStorage.getItem(KEY+'-fs')}catch(e){}if(!saved)autofit();else check()});
+</script>
+</body></html>
