@@ -471,7 +471,7 @@ function initVocab(){const draw=()=>{const q=$('#vcQ').value.trim().toLowerCase(
   $('#vcQ').addEventListener('input',draw);draw()}
 
 /* ---------- CHEAT ---------- */
-function initCheat(){$('#chList').innerHTML=['Dijkstra รหัสเทียม RAM + ข้อจำกัดน้ำหนักติดลบ','A* (f = g + h) และเงื่อนไข admissible / consistent','BFS/DFS-MATRIX ของอาจารย์ + นับขั้นแบบ RAM','สูตร DP: knapsack, ทอนเหรียญ, LCS, edit distance, grid, ตารางงานมีคุณค่า, Bellman–Ford','ตารางตรวจจัดช่วงเวลา + ตัวอย่างหักล้างของกฎที่ผิด','ฮัฟแมน: ขั้นตอน + ตัวอย่างอาจารย์','Loop invariant 3 ขั้น + ตัวอย่าง','การอบอ่อน (simulated annealing): exp(−Δ/T) + พารามิเตอร์','ศัพท์สถานะ: problem state / vertex state, frontier','ตารางเบาะแสโจทย์ → ประเภทปัญหา, 3E, ตารางเวลา','แม่แบบนโยบาย AI และคำตอบส่วน 6'].map(x=>'<li>'+esc(x)+'</li>').join('')}
+function initCheat(){$('#chList').innerHTML=['เรียงตามข้อสอบ ส่วน 1 → 6 (มีตารางสัญลักษณ์และสีไว้ต้นหน้า 1)','ทุกส่วนมีกรอบ "ศัพท์ · ตัวแปร" อธิบายสัญลักษณ์ก่อนใช้','ส่วน 1: เบาะแสโจทย์ → วิธี, ต้นทุน (RAM, Big-O, 3E), ปริภูมิสถานะ, การอบอ่อน, P/NP แบบย่อ','ส่วน 2: ละโมบ + ตารางตรวจจัดช่วงเวลา + ตัวอย่างโต้แย้ง + การสับเปลี่ยน','ส่วน 3: ฮัฟแมน (ขั้นตอน ถอดรหัส นับบิต)','ส่วน 4: DP 7 คำถาม + สูตร knapsack, ทอนเหรียญ, LCS, edit distance, ตาราง, งานมีคะแนน, Bellman–Ford','ส่วน 5: loop invariant, Dijkstra (รหัสเทียม RAM), BFS/DFS, A*','ส่วน 6: นโยบาย AI และแม่แบบคำตอบ ก/ข'].map(x=>'<li>'+esc(x)+'</li>').join('')}
 
 /* ---------- LEARN ---------- */
 const LORDER=[0,1,2,3,4,5]; let curLn=store.get('ln',0);
